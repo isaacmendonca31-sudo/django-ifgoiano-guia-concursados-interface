@@ -1106,4 +1106,90 @@
     }
     printBtn?.addEventListener("click", () => window.print());
   }
+
+  /* Leitura por passos: fatia o capítulo pelas seções (h2, ou h3 se faltar h2) */
+  const stepsContent = $("[data-steps-content]");
+  if (stepsContent) {
+    const kids = [...stepsContent.children];
+    const splitTag = "H2,H3";
+    const groups = [];
+    let current = null;
+    kids.forEach((el) => {
+      if (el.matches(splitTag) || !current) {
+        current = document.createElement("section");
+        current.className = "step";
+        groups.push(current);
+      }
+      current.appendChild(el);
+    });
+    // Passo inicial só com intro curta funde com o seguinte se for muito pequeno
+    if (groups.length > 1 && groups[0].textContent.trim().length < 120 && groups[0].querySelector("h2,h3") === null) {
+      while (groups[0].firstChild) groups[1].prepend(groups[0].lastChild);
+      groups.shift();
+    }
+    groups.forEach((g, i) => { g.dataset.stepIndex = String(i); stepsContent.appendChild(g); });
+    const total = groups.length;
+    const indicator = $("[data-steps-indicator]");
+    const nav = $("[data-steps-nav]");
+    const toggle = $("[data-steps-toggle]");
+    const prevBtn = $("[data-step-prev]");
+    const nextBtn = $("[data-step-next]");
+    const okBtn = $("[data-step-ok]");
+    const errBtn = $("[data-step-error]");
+    let mode = prefs.modoLeitura === "corrida" ? "corrida" : "passos";
+    let index = 0;
+    const stepOfHash = () => {
+      if (!location.hash) return -1;
+      let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return -1; }
+      const el = document.getElementById(id);
+      const step = el?.closest(".step");
+      return step ? Number(step.dataset.stepIndex) : -1;
+    };
+    const render = (scroll = false) => {
+      const passos = mode === "passos" && total > 1;
+      groups.forEach((g, i) => { g.hidden = passos && i !== index; });
+      if (nav) nav.hidden = !passos;
+      if (indicator) indicator.textContent = passos ? `Passo ${index + 1} de ${total}` : "Capítulo inteiro";
+      if (toggle) {
+        toggle.textContent = passos ? "Ver capítulo inteiro" : "Ler por passos";
+        toggle.setAttribute("aria-pressed", String(passos));
+      }
+      if (prevBtn) prevBtn.disabled = index === 0;
+      if (nextBtn) nextBtn.disabled = index === total - 1;
+      if (okBtn) okBtn.textContent = index === total - 1 ? "Deu certo — ir à missão" : "Deu certo";
+      document.body.classList.toggle("steps-mode", passos);
+      if (scroll) $("[data-steps-bar]")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+    };
+    const go = (i, scroll = true) => { index = Math.min(total - 1, Math.max(0, i)); render(scroll); };
+    prevBtn?.addEventListener("click", () => go(index - 1));
+    nextBtn?.addEventListener("click", () => go(index + 1));
+    okBtn?.addEventListener("click", () => {
+      if (index < total - 1) go(index + 1);
+      else document.getElementById("missao-pratica")?.scrollIntoView({ behavior: scrollBehavior() });
+    });
+    errBtn?.addEventListener("click", () => {
+      const help = groups.findIndex((g) => /se der errado|erros/i.test(g.querySelector("h2,h3")?.textContent || ""));
+      if (help >= 0 && help !== index) { go(help); return; }
+      window.location.href = "adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos";
+    });
+    toggle?.addEventListener("click", () => {
+      mode = mode === "passos" ? "corrida" : "passos";
+      prefs.modoLeitura = mode; writeJson(PREF_KEY, prefs);
+      render(true);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (mode !== "passos" || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
+      if (e.key === "ArrowRight") go(index + 1);
+      if (e.key === "ArrowLeft") go(index - 1);
+    });
+    const fromHash = stepOfHash();
+    if (fromHash >= 0) index = fromHash;
+    window.addEventListener("hashchange", () => {
+      const i = stepOfHash();
+      if (i >= 0 && mode === "passos") { index = i; render(false); }
+    });
+    render(false);
+    if (fromHash >= 0) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+  }
 })();

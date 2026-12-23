@@ -1170,3 +1170,69 @@ html[data-theme="dark"] .done-btn,html[data-theme="dark"] .done-btn-panel{color:
 html[data-theme="dark"] .done-btn[aria-pressed="true"],html[data-theme="dark"] .done-btn-panel[aria-pressed="true"]{background:var(--primary);color:#0b1220}
 /* laranja: tons mais escuros no claro para passar no contraste, mesma identidade */
 html[data-paleta="laranja"]{--primary:#c2410c;--primary-strong:#9a3412;--focus:#c2410c;--emerald:#c2410c;--muted:#6b4a2f}
+
+/* ================= v5 — interface simples, sem cards ================= */
+:root{--shadow:none}
+body{background:var(--bg)}
+.sidebar{background:transparent;border-right:1px solid var(--line);box-shadow:none}
+.topbar{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none;backdrop-filter:none}
+.search input{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.search input::placeholder{color:var(--muted)}
+.search>svg{stroke:var(--muted)}
+.search kbd{display:none}
+.icon-btn{background:transparent;border:1px solid transparent;color:var(--ink)}
+.icon-btn:hover{background:var(--surface-2)}
+.nav-link{border-radius:8px}
+.nav-link.is-current{background:var(--primary-soft);color:var(--ink);box-shadow:none}
+.nav-num{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.is-current .nav-num{background:var(--primary);color:#fff;border-color:var(--primary)}
+.progress-line{margin:14px 4px 6px;color:var(--muted);font-size:.85rem}
+.progress-track-slim{height:4px;margin:0 4px 14px}
+.sidebar-links{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:2px}
+.sidebar-links a{padding:6px 4px;color:var(--muted);text-decoration:none;font-size:.9rem}
+.sidebar-links a:hover{color:var(--primary)}
+.sidebar-prefs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.pref-btn{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);padding:5px 10px;font-size:.8rem;cursor:pointer}
+.pref-btn[aria-pressed="true"]{background:var(--primary-soft);color:var(--ink);border-color:var(--primary)}
+.main{padding-top:28px}
+.home-hero,.chapter-head{max-width:920px;margin-bottom:8px}
+.home-hero h1,.chapter-head h1{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.12;margin:.2em 0}
+.hero-lead,.chapter-summary{font-size:1.08rem;color:var(--muted);max-width:none}
+.chapter-meta{color:var(--muted);font-size:.92rem}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
+.btn{border-radius:10px;box-shadow:none}
+.btn-primary{background:var(--primary);color:#fff;border:1px solid var(--primary)}
+.btn-ghost{background:transparent;border:1px solid var(--line-strong);color:var(--ink)}
+.path-section,.home-links,.intro-section{margin-top:36px;max-width:920px}
+.chapter-list{display:grid}
+.chapter-row{display:flex;align-items:center;gap:16px;padding:16px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);background:transparent;border-radius:0;box-shadow:none}
+.chapter-row:hover{background:var(--surface-2)}
+.row-number{font-weight:800;color:var(--muted);min-width:2ch;text-align:center}
+.row-main{display:grid;gap:2px;flex:1}
+.row-main span{color:var(--muted);font-size:.93rem}
+.status-pill{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 10px;font-size:.78rem;white-space:nowrap}
+.lesson-surface{background:transparent;border:none;box-shadow:none;padding:0}
+.prose .callout,.callout{background:transparent;border:none;border-left:3px solid var(--primary);border-radius:0;box-shadow:none;padding:6px 0 6px 16px}
+.mission-card,.minigame-card,.notes-card,.done-card,.lab-card,.scan-card,.side-card,.toc-card,.course-progress-card{background:transparent;border:none;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:22px 0}
+.meta-chips span{background:transparent;border:none;color:var(--muted);padding:0}
+.codeblock{border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.video-frame,.video-card{border:1px solid var(--line);border-radius:10px;box-shadow:none;background:transparent}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:28px}
+.pager a{color:var(--primary);text-decoration:none;font-weight:700}
+.footer{border-top:1px solid var(--line);color:var(--muted)}
+/* passos */
+.steps-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:18px 0 8px;position:sticky;top:0;background:var(--bg);z-index:30}
+.steps-indicator{margin:0;font-weight:800;color:var(--muted);font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+.steps-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0;margin-top:24px}
+.steps-check{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.steps-check span{color:var(--muted)}
+.step[hidden]{display:none}
+body.steps-mode .mission-card,body.steps-mode .minigame-card{opacity:1}
+@media(max-width:760px){
+  .main{padding-top:16px}
+  .chapter-row{gap:10px;padding:14px 2px}
+  .status-pill{display:none}
+  .steps-nav{justify-content:center}
+  .steps-check{order:-1;width:100%;justify-content:center}
+  .search kbd{display:none}
+}
