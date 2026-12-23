@@ -37,8 +37,8 @@ Cada capítulo fecha com uma **missão prática** no VS Code e um
 checkpoint — "seu código funcionou?" — e, depois dela, **minigames
 de revisão** opcionais (flashcards, ordenar passos, caçar erro e
 quiz) com XP discreto. Vídeos curtos de revisão, em colaboração de
-Luis Renato, ficam nas seções certas de cada capítulo (legenda ainda
-pendente). Seu progresso fica **neste navegador**, sem conta e sem
+Luis Renato, ficam nas seções certas de cada capítulo (com legenda embutida
+no vídeo). Seu progresso fica **neste navegador**, sem conta e sem
 e-mail, com exportar/importar para levar para outro aparelho. Ao
 concluir os 8 capítulos, o site libera um certificado simbólico do
 guia — que não substitui o certificado oficial do IF Goiano. A

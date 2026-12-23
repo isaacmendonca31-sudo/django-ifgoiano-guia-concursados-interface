@@ -1,127 +1,127 @@
 {
-  "descricao": "Manifesto dos vídeos curtos de revisão do guia (colaboração de Luis Renato, merge do PR #1). Os arquivos publicados ficam em docs/videos/. Legendas/transcrições ainda pendentes: não inventar.",
+  "descricao": "Manifesto dos vídeos curtos de revisão do guia (colaboração de Luis Renato, merge do PR #1). Os arquivos publicados ficam em docs/videos/. As legendas já estão embutidas nos vídeos.",
   "pasta_publicada": "docs/videos",
   "videos": [
     {
       "arquivo": "cap1-antes-de-comecar.mp4",
       "capitulo": "comecando",
       "duracao_segundos": null,
-      "legenda": "pendente",
+      "legenda": "embutida no vídeo",
       "origem": "Luis Renato (fork/PR #1)",
       "secao": "Antes de começar",
-      "status": "publicado em docs/videos/ (merge do PR #1); legenda/transcricao pendentes",
+      "status": "publicado em docs/videos/ (merge do PR #1); legenda embutida no vídeo",
       "titulo": "Antes de começar",
-      "transcricao": "pendente"
+      "transcricao": "sem transcrição separada (legenda embutida no vídeo)"
     },
     {
       "arquivo": "cap2a-instalar-programas.mp4",
       "capitulo": "ambiente",
       "duracao_segundos": null,
-      "legenda": "pendente",
+      "legenda": "embutida no vídeo",
       "origem": "Luis Renato (fork/PR #1)",
       "secao": "4.1 Instalar as ferramentas",
-      "status": "publicado em docs/videos/ (merge do PR #1); legenda/transcricao pendentes",
+      "status": "publicado em docs/videos/ (merge do PR #1); legenda embutida no vídeo",
       "titulo": "Instalar os programas",
-      "transcricao": "pendente"
+      "transcricao": "sem transcrição separada (legenda embutida no vídeo)"
     },
     {
       "arquivo": "cap2b-mochila-conferir.mp4",
       "capitulo": "ambiente",
       "duracao_segundos": null,
-      "legenda": "pendente",
+      "legenda": "embutida no vídeo",
       "origem": "Luis Renato (fork/PR #1)",
       "secao": "4.4 Criar o ambiente virtual (.venv)",
-      "status": "publicado em docs/videos/ (merge do PR #1); legenda/transcricao pendentes",
+      "status": "publicado em docs/videos/ (merge do PR #1); legenda embutida no vídeo",
       "titulo": "A mochila (.venv) e a conferência",
-      "transcricao": "pendente"
+      "transcricao": "sem transcrição separada (legenda embutida no vídeo)"
     },
     {
       "arquivo": "git-complementar.mp4",
       "capitulo": "ambiente",
       "duracao_segundos": null,
-      "legenda": "pendente",
+      "legenda": "embutida no vídeo",
       "origem": "Luis Renato (fork/PR #1)",
       "secao": "4.8 Git sem enviar o ambiente virtual",
-      "status": "publicado em docs/videos/ (merge do PR #1); legenda/transcricao pendentes",
+      "status": "publicado em docs/videos/ (merge do PR #1); legenda embutida no vídeo",
       "titulo": "Git sem enviar a .venv (complementar)",
-      "transcricao": "pendente"
+      "transcricao": "sem transcrição separada (legenda embutida no vídeo)"
     },
     {
       "arquivo": "cap3-primeira-pagina.mp4",
       "capitulo": "modulos-1-a-3",
       "duracao_segundos": null,
-      "legenda": "pendente",
+      "legenda": "embutida no vídeo",
       "origem": "Luis Renato (fork/PR #1)",
       "secao": "Módulos 1 a 3",
-      "status": "publicado em docs/videos/ (merge do PR #1); legenda/transcricao pendentes",
+      "status": "publicado em docs/videos/ (merge do PR #1); legenda embutida no vídeo",
       "titulo": "Primeira página",
-      "transcricao": "pendente"
+      "transcricao": "sem transcrição separada (legenda embutida no vídeo)"
     },
     {
       "arquivo": "cap4a-templates.mp4",
       "capitulo": "modulo-4-partes-1-a-3",
       "duracao_segundos": null,
-      "legenda": "pendente",
+      "legenda": "embutida no vídeo",
       "origem": "Luis Renato (fork/PR #1)",
       "secao": "Parte 4.1 Otimizando templates",
-      "status": "publicado em docs/videos/ (merge do PR #1); legenda/transcricao pendentes",
+      "status": "publicado em docs/videos/ (merge do PR #1); legenda embutida no vídeo",
       "titulo": "Templates (parte 4.1)",
-      "transcricao": "pendente"
+      "transcricao": "sem transcrição separada (legenda embutida no vídeo)"
     },
     {
       "arquivo": "cap4b-admin.mp4",
       "capitulo": "modulo-4-partes-1-a-3",
       "duracao_segundos": null,
-      "legenda": "pendente",
+      "legenda": "embutida no vídeo",
       "origem": "Luis Renato (fork/PR #1)",
       "secao": "Parte 4.2 Admin, dados e página de detalhe",
-      "status": "publicado em docs/videos/ (merge do PR #1); legenda/transcricao pendentes",
+      "status": "publicado em docs/videos/ (merge do PR #1); legenda embutida no vídeo",
       "titulo": "Admin (parte 4.2)",
-      "transcricao": "pendente"
+      "transcricao": "sem transcrição separada (legenda embutida no vídeo)"
     },
     {
       "arquivo": "cap5-modelos-login.mp4",
       "capitulo": "modulo-4-partes-4-a-7",
       "duracao_segundos": null,
-      "legenda": "pendente",
+      "legenda": "embutida no vídeo",
       "origem": "Luis Renato (fork/PR #1)",
       "secao": "Partes 4.4 a 4.7",
-      "status": "publicado em docs/videos/ (merge do PR #1); legenda/transcricao pendentes",
+      "status": "publicado em docs/videos/ (merge do PR #1); legenda embutida no vídeo",
       "titulo": "Modelos, cadastro e login",
-      "transcricao": "pendente"
+      "transcricao": "sem transcrição separada (legenda embutida no vídeo)"
     },
     {
       "arquivo": "cap6-formularios-listas.mp4",
       "capitulo": "modulo-4-partes-8-a-11",
       "duracao_segundos": null,
-      "legenda": "pendente",
+      "legenda": "embutida no vídeo",
       "origem": "Luis Renato (fork/PR #1)",
       "secao": "Partes 4.8 a 4.11",
-      "status": "publicado em docs/videos/ (merge do PR #1); legenda/transcricao pendentes",
+      "status": "publicado em docs/videos/ (merge do PR #1); legenda embutida no vídeo",
       "titulo": "Formulários e listas",
-      "transcricao": "pendente"
+      "transcricao": "sem transcrição separada (legenda embutida no vídeo)"
     },
     {
       "arquivo": "cap7-avaliacao-suap.mp4",
       "capitulo": "avaliacao-e-suap",
       "duracao_segundos": null,
-      "legenda": "pendente",
+      "legenda": "embutida no vídeo",
       "origem": "Luis Renato (fork/PR #1)",
       "secao": "Avaliação e SUAP",
-      "status": "publicado em docs/videos/ (merge do PR #1); legenda/transcricao pendentes",
+      "status": "publicado em docs/videos/ (merge do PR #1); legenda embutida no vídeo",
       "titulo": "Avaliação e SUAP",
-      "transcricao": "pendente"
+      "transcricao": "sem transcrição separada (legenda embutida no vídeo)"
     },
     {
       "arquivo": "cap8-erros-rapidos.mp4",
       "capitulo": "adaptacoes-e-erros",
       "duracao_segundos": null,
-      "legenda": "pendente",
+      "legenda": "embutida no vídeo",
       "origem": "Luis Renato (fork/PR #1)",
       "secao": "Erros rápidos",
-      "status": "publicado em docs/videos/ (merge do PR #1); legenda/transcricao pendentes",
+      "status": "publicado em docs/videos/ (merge do PR #1); legenda embutida no vídeo",
       "titulo": "Erros rápidos",
-      "transcricao": "pendente"
+      "transcricao": "sem transcrição separada (legenda embutida no vídeo)"
     }
   ]
 }
