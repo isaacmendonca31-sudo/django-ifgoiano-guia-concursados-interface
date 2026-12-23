@@ -980,7 +980,9 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     <button type="button" class="btn btn-ghost btn-small" data-notes-clear="{ch['slug']}">Limpar anotações</button></p>
   </section>
   <section class="done" aria-label="Concluir capítulo">
-    <div><h2>Terminou este capítulo?</h2><p>Concluir exige missão prática com checks + “Funcionou”. Você pode ler os próximos sem concluir este.</p></div>
+    <div class="done-main"><h2>Terminou este capítulo?</h2>
+    <div class="done-requirements" data-done-requirements="{ch['slug']}" aria-live="polite"></div>
+    <p>Você pode ler os próximos capítulos sem concluir este.</p></div>
     <button type="button" class="done-btn" data-done-toggle="{ch['slug']}" aria-pressed="false">{ICONS['check']}<span>Marcar como concluído</span></button>
   </section>
   <nav class="pager" aria-label="Capítulo anterior e próximo">{prev_link}{next_link}</nav>
