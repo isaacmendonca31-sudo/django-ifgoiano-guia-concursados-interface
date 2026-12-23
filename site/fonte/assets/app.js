@@ -190,7 +190,7 @@
     activeIndex = currentResults.length ? 0 : -1;
     resultsBox.innerHTML = currentResults.length
       ? currentResults.map((entry, i) => `
-        <a id="resultado-busca-${i}" class="search-result${i === activeIndex ? " is-active" : ""}" role="option" tabindex="-1" aria-selected="${i === activeIndex}" href="${prefix}${escapeHtml(entry.url)}">
+        <a id="resultado-busca-${i}" class="search-result${i === activeIndex ? " is-active" : ""}" role="option" tabindex="-1" aria-selected="${i === activeIndex}" href="${prefix}${escapeHtml(entry.url.includes("#") ? entry.url.replace("#", `?busca=${encodeURIComponent(query)}#`) : `${entry.url}?busca=${encodeURIComponent(query)}`)}">
           <small>${escapeHtml(entry.chapter)}</small>
           <strong>${highlight(entry.title, terms)}</strong>
           <span>${highlight(snippetFor(entry, terms), terms)}</span>
@@ -201,6 +201,58 @@
     if (activeIndex >= 0) input.setAttribute("aria-activedescendant", `resultado-busca-${activeIndex}`);
     else input.removeAttribute("aria-activedescendant");
   };
+  /* Destaque temporário do termo ao chegar de um resultado (?busca=...) */
+  (() => {
+    const query = new URLSearchParams(location.search).get("busca");
+    const main = document.querySelector("main");
+    if (!query || !main) return;
+    const stopwords = new Set(["a","o","as","os","de","da","do","das","dos","e","em","na","no","nas","nos","um","uma","para","por"]);
+    const raw = query.split(/\s+/).filter(Boolean);
+    const useful = raw.filter((term) => !stopwords.has(normalize(term)));
+    const terms = [...new Set((useful.length ? useful : raw).map(normalize).filter((term) => term.length >= 2))]
+      .sort((a, b) => b.length - a.length);
+    if (!terms.length) return;
+    const pattern = new RegExp(`(${terms.map(accentPattern).join("|")})`, "ig");
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => node.parentElement?.closest("script,style,textarea,input,mark,.search-results")
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    let first = null;
+    let count = 0;
+    for (const node of nodes) {
+      if (count >= 40) break;
+      const text = node.nodeValue;
+      pattern.lastIndex = 0;
+      if (!pattern.test(text)) continue;
+      pattern.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0;
+      for (const match of text.matchAll(pattern)) {
+        if (count >= 40) break;
+        frag.append(text.slice(last, match.index));
+        const mark = document.createElement("mark");
+        mark.className = "search-hit";
+        mark.textContent = match[0];
+        frag.append(mark);
+        if (!first) first = mark;
+        count++;
+        last = match.index + match[0].length;
+      }
+      frag.append(text.slice(last));
+      node.replaceWith(frag);
+    }
+    if (!first) return;
+    window.__guiaBuscaMark = first; // a leitura por passos rola até ele após montar
+    if (!document.querySelector("[data-steps-content]")) {
+      first.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+    }
+    setTimeout(() => {
+      $$("mark.search-hit", main).forEach((mark) => mark.replaceWith(document.createTextNode(mark.textContent)));
+      main.normalize();
+    }, 8000);
+  })();
   input?.addEventListener("input", renderSearch);
   input?.addEventListener("focus", () => { if (input.value.trim().length >= 2) renderSearch(); });
   input?.addEventListener("keydown", (event) => {
@@ -308,11 +360,15 @@
         label.textContent = "Revisar a avaliação e o SUAP";
         if (note) note.textContent = "Você marcou todos os capítulos como concluídos. Dá para revisar qualquer um na trilha.";
       } else {
-        link.href = `capitulos/${continueChapter[0]}.html`;
+        const savedStep = readJson("guia-django-ultimo-passo", null);
+        const resumeStep = savedStep && savedStep.capitulo === continueChapter[0]
+          && Number.isInteger(savedStep.passo) && savedStep.passo > 0 ? savedStep.passo : 0;
+        link.href = `capitulos/${continueChapter[0]}.html${resumeStep ? `?passo=${resumeStep + 1}` : ""}`;
         const resuming = ids.includes(last) && continueChapter[0] === last && visited.includes(last);
         label.textContent = resuming ? "Continuar de onde parou" : count ? "Ir para o próximo capítulo" : "Começar a trilha";
         if (note) note.textContent = resuming && firstOpen && firstOpen[0] !== continueChapter[0]
           ? `Você parou no capítulo ${continueChapter[1]}. O capítulo ${firstOpen[1]} continua aberto na trilha.`
+          : resuming && resumeStep ? `Você parou no capítulo ${continueChapter[1]}, passo ${resumeStep + 1}.`
           : resuming ? `Continue pelo capítulo ${continueChapter[1]} · ${continueChapter[2]}.`
           : count || visited.length ? "O botão leva ao primeiro capítulo ainda não concluído."
           : "Seu progresso fica salvo neste navegador.";
@@ -959,6 +1015,8 @@
       const step = el?.closest(".step");
       return step ? Number(step.dataset.stepIndex) : -1;
     };
+    const saveStep = () => writeJson("guia-django-ultimo-passo",
+      { capitulo: document.body.dataset.current, passo: index, total });
     const render = (scroll = false) => {
       const passos = mode === "passos" && total > 1;
       groups.forEach((g, i) => { g.hidden = passos && i !== index; });
@@ -974,7 +1032,7 @@
       document.body.classList.toggle("steps-mode", passos);
       if (scroll) $("[data-steps-bar]")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
     };
-    const go = (i, scroll = true) => { index = Math.min(total - 1, Math.max(0, i)); render(scroll); };
+    const go = (i, scroll = true) => { index = Math.min(total - 1, Math.max(0, i)); saveStep(); render(scroll); };
     prevBtn?.addEventListener("click", () => go(index - 1));
     nextBtn?.addEventListener("click", () => go(index + 1));
     okBtn?.addEventListener("click", () => {
@@ -999,11 +1057,17 @@
     });
     const fromHash = stepOfHash();
     if (fromHash >= 0) index = fromHash;
+    const passoParam = Number(new URLSearchParams(location.search).get("passo"));
+    if (Number.isInteger(passoParam) && passoParam >= 1) index = Math.min(total - 1, passoParam - 1);
+    const buscaMark = window.__guiaBuscaMark;
+    const buscaStep = buscaMark?.closest(".step");
+    if (buscaStep) index = Number(buscaStep.dataset.stepIndex);
     window.addEventListener("hashchange", () => {
       const i = stepOfHash();
-      if (i >= 0 && mode === "passos") { index = i; render(false); }
+      if (i >= 0 && mode === "passos") { index = i; saveStep(); render(false); }
     });
     render(false);
-    if (fromHash >= 0) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    if (buscaMark) buscaMark.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
+    else if (fromHash >= 0) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   }
 })();
