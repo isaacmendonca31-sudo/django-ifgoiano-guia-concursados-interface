@@ -852,15 +852,20 @@ def chapter_menu(prefix: str, current: str | None) -> str:
         cur = ' aria-current="page"' if current == ch["slug"] else ""
         cls = " is-current" if current == ch["slug"] else ""
         items.append(
-            f'<li><a class="menu-link{cls}" href="{prefix}capitulos/{ch["slug"]}.html"{cur}>'
+            f'<li><a class="menu-link{cls}" href="{prefix}capitulos/{ch["slug"]}.html"{cur} '
+            f'title="Capítulo {ch["number"]}: {html.escape(ch["title"], quote=True)}">'
             f'<span class="menu-num" aria-hidden="true">{ch["number"]}</span>'
             f'<span class="menu-main">{html.escape(ch["short"])}<small><span data-status-for="{ch["slug"]}">Não iniciado</span> · {ch.get("time_label", "")}</small></span>'
             f'<span class="menu-check" data-check-for="{ch["slug"]}" aria-hidden="true">{ICONS["check"]}</span></a></li>'
         )
     return f"""
 <aside class="chapter-menu" id="menu-capitulos" aria-label="Capítulos do curso">
-  <p class="menu-progress"><strong><span data-progress-label>0 de {len(CHAPTERS)}</span></strong> concluídos · <span data-progress-percent>0%</span></p>
+  <div class="menu-head">
+    <p class="menu-progress"><span class="menu-progress-full"><strong><span data-progress-label>0 de {len(CHAPTERS)}</span></strong> concluídos · </span><span data-progress-percent>0%</span></p>
+    <button type="button" class="menu-collapse-btn" data-collapse-menu aria-expanded="true" aria-controls="menu-capitulos" aria-label="Recolher menu de capítulos" title="Recolher menu">{ICONS["collapse-left"]}</button>
+  </div>
   <div class="progress-track" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
+  <div class="progress-vertical" aria-hidden="true"><span data-progress-vertical-fill></span></div>
   <nav aria-label="Capítulos"><ol class="menu-list">{''.join(items)}</ol></nav>
 </aside>"""
 
@@ -879,7 +884,7 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description, quote=True)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'%3E%3Crect x='1' y='1' width='43' height='43' rx='9' fill='%230b2e5c'/%3E%3Cg fill='%23bcd6ff'%3E%3Crect x='7' y='7' width='9.5' height='9.5' rx='2'/%3E%3Crect x='18' y='7' width='9.5' height='9.5' rx='2'/%3E%3Crect x='7' y='18' width='9.5' height='9.5' rx='2'/%3E%3Crect x='29' y='18' width='9.5' height='9.5' rx='2'/%3E%3Crect x='7' y='29' width='9.5' height='9.5' rx='2'/%3E%3Crect x='18' y='29' width='9.5' height='9.5' rx='2'/%3E%3Crect x='29' y='29' width='9.5' height='9.5' rx='2'/%3E%3C/g%3E%3Ccircle cx='33.8' cy='11.8' r='4.8' fill='%23fdb022'/%3E%3C/svg%3E">
-<script>try{{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){{if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';var pals=['azul','verde','roxo','laranja','rosa','turquesa','dourado','grafite'];if(pals.indexOf(pr.paleta)>=0)document.documentElement.dataset.paleta=pr.paleta;}}}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){{if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';var pals=['azul','verde','roxo','laranja','rosa','turquesa','dourado','grafite'];if(pals.indexOf(pr.paleta)>=0)document.documentElement.dataset.paleta=pr.paleta;if(pr.menuRecolhido===true)document.documentElement.dataset.menu='recolhido';}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="{prefix}assets/style.css?v={ASSET_VERSION}">
 </head>
 <body class="{body_class}" data-current="{current or 'inicio'}">
