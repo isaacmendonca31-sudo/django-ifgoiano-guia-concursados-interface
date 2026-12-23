@@ -1236,3 +1236,64 @@ body.steps-mode .mission-card,body.steps-mode .minigame-card{opacity:1}
   .steps-check{order:-1;width:100%;justify-content:center}
   .search kbd{display:none}
 }
+:root{--line-strong:#7189a7} /* contraste AA */
+html[data-paleta="verde"]{--line-strong:#718a78} /* contraste AA */
+html[data-paleta="roxo"]{--line-strong:#8d81be} /* contraste AA */
+html[data-theme="dark"][data-paleta="roxo"]{--line-strong:#6e53bb} /* contraste AA */
+html[data-paleta="laranja"]{--line-strong:#ab8159; --focus:#e56914; --primary:#bd4507} /* contraste AA */
+html[data-paleta="rosa"]{--line-strong:#be7684} /* contraste AA */
+html[data-theme="dark"][data-paleta="rosa"]{--line-strong:#a43e55} /* contraste AA */
+html[data-paleta="turquesa"]{--line-strong:#459c8d; --focus:#109a8b} /* contraste AA */
+html[data-paleta="dourado"]{--line-strong:#a48d41; --focus:#d07205} /* contraste AA */
+html[data-paleta="grafite"]{--line-strong:#7f8896} /* contraste AA */
+html[data-theme="dark"][data-paleta="grafite"]{--line-strong:#536277} /* contraste AA */
+/* ================= v6 — regras: web writing + GOV.UK/MDN/Learn + AA =================
+   Hierarquia por tipografia e espaço, não por caixas. Medida de leitura
+   66–72 caracteres, corpo 17px/1.6, uma ação primária por tela. */
+body{font-size:17px;line-height:1.6}
+.main{padding-inline:clamp(20px,4vw,56px)}
+.chapter,.home-hero,.path-section,.home-links,.intro-section,.cert-page{
+  max-width:72ch;margin-inline:auto;width:100%}
+.home-hero h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.02em}
+.chapter-head h1{font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.12;letter-spacing:-.015em}
+.hero-lead,.chapter-summary{font-size:1.15rem;line-height:1.55;color:var(--ink)}
+.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.breadcrumb{font-size:.92rem;color:var(--muted);margin-bottom:24px}
+.breadcrumb a{color:var(--primary);text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+h2{font-size:1.55rem;line-height:1.25;margin:2.2em 0 .6em;letter-spacing:-.01em}
+h3{font-size:1.22rem;line-height:1.3;margin:1.8em 0 .5em}
+.prose p{margin:0 0 1em}
+.prose ul,.prose ol{margin:0 0 1.1em;padding-left:1.4em}
+.prose li{margin-bottom:.45em}
+.prose strong{font-weight:700}
+.prose a{color:var(--primary);text-underline-offset:3px}
+.hero-actions{align-items:center;gap:16px;margin:28px 0 12px}
+.btn-primary{padding:14px 26px;font-size:1.05rem;font-weight:700;border-radius:8px}
+html[data-theme="dark"] .btn-primary{color:var(--panel)}
+.hero-secondary{color:var(--primary);font-weight:600}
+.chapter-list{border-top:1px solid var(--line)}
+.chapter-row{padding:20px 8px;align-items:baseline}
+.row-main strong{font-size:1.18rem;color:var(--primary)}
+.chapter-row:hover .row-main strong{text-decoration:underline;text-underline-offset:3px}
+.row-number{font-size:1.05rem}
+.status-pill{border:none;padding:0;font-size:.88rem}
+.sidebar{background:var(--surface);border-right:1px solid var(--line)}
+.topbar{border-bottom:1px solid var(--line)}
+.search input{border:1px solid var(--line-strong);border-radius:8px;padding-block:10px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.steps-bar{border:none;padding:12px 0;margin:24px 0 0;position:static;background:transparent}
+.steps-indicator{font-size:.92rem;font-weight:600;text-transform:none;letter-spacing:0}
+.steps-nav{border-top:1px solid var(--line);padding:24px 0}
+.steps-check span{font-weight:600;color:var(--ink)}
+.codeblock{margin:1.2em 0}
+.callout{margin:1.4em 0}
+.mission-card h2,.minigame-card h2,.notes-card h2,.done-card h2{margin-top:0}
+textarea{border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+@media(max-width:760px){
+  body{font-size:16.5px}
+  .chapter-row{padding:16px 4px}
+  .btn-primary{width:100%;justify-content:center;text-align:center}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-secondary{text-align:center}
+}
