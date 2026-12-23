@@ -865,12 +865,14 @@ def sidebar(prefix: str, current: str | None) -> str:
     <a class="brand" href="{prefix}index.html" aria-label="Guia Django, página inicial">{LOGO}<span class="brand-text"><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>
     <button type="button" class="rail-btn" data-collapse-left aria-expanded="true" aria-controls="sidebar" aria-label="Recolher barra de capítulos" title="Recolher capítulos">{ICONS['collapse-left']}</button>
   </div>
-  <div class="progress" aria-label="Progresso nos capítulos">
-    <div class="progress-head"><span class="nav-label">Seu progresso</span><strong><span data-progress-percent>0%</span> · <span data-progress-label>0 de {len(CHAPTERS)}</span></strong></div>
-    <div class="progress-track" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
+  <p class="progress-line nav-label">Progresso: <strong><span data-progress-percent>0%</span> · <span data-progress-label>0 de {len(CHAPTERS)}</span></strong></p>
+  <div class="progress-track progress-track-slim" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
+  <nav aria-label="Capítulos"><ol class="nav-list">{''.join(items)}</ol></nav>
+  <div class="sidebar-links">{links_html}</div>
+  <div class="sidebar-prefs nav-label" aria-label="Preferências de leitura">
+    <button type="button" class="pref-btn" data-pref-texto aria-pressed="false">Texto maior</button>
+    <button type="button" class="pref-btn" data-pref-movimento aria-pressed="false">Reduzir movimento</button>
   </div>
-  <p class="sidebar-section nav-label">Currículo do guia</p><nav aria-label="Capítulos"><ol class="nav-list">{''.join(items)}</ol></nav>
-  <p class="sidebar-section nav-label">Recursos</p><div class="sidebar-links">{links_html}</div>
   <div class="resize-handle handle-left" data-resize="left" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar barra de capítulos. Use as setas do teclado ou arraste. Duplo clique restaura o padrão." aria-valuemin="220" aria-valuemax="360" aria-valuenow="264" title="Arraste para redimensionar · duplo clique restaura"></div>
 </aside>
 <div class="scrim" data-close-menu hidden></div>"""
@@ -903,14 +905,6 @@ def shell(*, title: str, description: str, prefix: str, current: str | None, mai
       <kbd aria-hidden="true">Ctrl K</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
-    <nav class="platform-nav" aria-label="Áreas do guia">
-      <a href="{prefix}index.html">Painel</a>
-      <a href="{prefix}index.html#trilha">Trilha</a>
-      <a href="{prefix}index.html#recursos">Recursos</a>
-    </nav>
-    <button type="button" class="icon-btn icon-btn-text" data-pref-texto aria-pressed="false" aria-label="Texto maior" title="Texto maior">A+</button>
-    <button type="button" class="icon-btn icon-btn-text" data-pref-movimento aria-pressed="false" aria-label="Reduzir movimento" title="Reduzir movimento">◐</button>
-    <button type="button" class="icon-btn" data-focus-toggle aria-pressed="false" aria-label="Modo foco: recolher as barras laterais" title="Modo foco">{ICONS['focus']}</button>
     <div class="palette-wrap">
       <button type="button" class="icon-btn" data-palette-toggle aria-haspopup="true" aria-expanded="false" aria-label="Trocar combinação de cores" title="Cores do tema">🎨</button>
       <div class="palette-panel" data-palette-panel hidden role="group" aria-label="Combinações de cores">
@@ -947,124 +941,62 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     global CURRENT_CHAPTER
     CURRENT_CHAPTER = ch["slug"]
     body = render_blocks(text.splitlines(), ch["offset"])
-    heads = [h for h in headings_of(text, ch["offset"]) if h[0] <= 3]
-    toc_items = "".join(
-        f'<li class="toc-level-{level}"><a href="#{anchor}" data-toc-link="{anchor}">{html.escape(title)}</a></li>'
-        for level, title, anchor in heads
-    )
-    h2_heads = [(title, anchor) for level, title, anchor in heads if level == 2]
-    milestones = h2_heads if len(h2_heads) >= 2 else [(title, anchor) for level, title, anchor in heads]
-    milestone_items = "".join(
-        f'<li><a href="#{anchor}"><strong>{i:02d}</strong><span>{html.escape(title)}</span></a></li>'
-        for i, (title, anchor) in enumerate(milestones, 1)
-    )
-    adaptation_items = "".join(
-        f'<li><span>{html.escape(old)}</span><strong aria-hidden="true">→</strong><span>{html.escape(new)}</span></li>'
-        for old, new in ADAPTATIONS.get(ch["slug"], [])
-    )
     prev_ch = CHAPTERS[index - 1] if index > 0 else None
     next_ch = CHAPTERS[index + 1] if index + 1 < len(CHAPTERS) else None
-    prev_link = (f'<a class="pager-card" href="{prev_ch["slug"]}.html"><span>← Aula anterior</span><strong>{html.escape(prev_ch["title"])}</strong><small>Capítulo {prev_ch["number"]} · {html.escape(prev_ch["activity"])}</small></a>'
-                 if prev_ch else '<a class="pager-card" href="../index.html"><span>← Voltar</span><strong>Painel do curso</strong><small>Progresso e trilha completa</small></a>')
-    next_link = (f'<a class="pager-card pager-next" href="{next_ch["slug"]}.html"><span>Próxima aula →</span><strong>{html.escape(next_ch["title"])}</strong><small>Capítulo {next_ch["number"]} · {html.escape(next_ch["activity"])}</small></a>'
-                 if next_ch else f'<a class="pager-card pager-next" href="{REPO}" target="_blank" rel="noopener noreferrer"><span>Continuar no código →</span><strong>Repositório de referência</strong><small>Projeto final e código por etapa</small><span class="sr-only"> (abre em nova aba)</span></a>')
+    prev_link = (f'<a href="{prev_ch["slug"]}.html">← Capítulo {prev_ch["number"]}: {html.escape(prev_ch["title"])}</a>'
+                 if prev_ch else '<a href="../index.html">← Início</a>')
+    next_link = (f'<a href="{next_ch["slug"]}.html">Capítulo {next_ch["number"]}: {html.escape(next_ch["title"])} →</a>'
+                 if next_ch else f'<a href="{REPO}" target="_blank" rel="noopener noreferrer">Repositório de referência →<span class="sr-only"> (abre em nova aba)</span></a>')
     main = f"""
 <article class="chapter">
-  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Painel</a><span aria-hidden="true">/</span><a href="../index.html#trilha">Trilha</a><span aria-hidden="true">/</span><span aria-current="page">Capítulo {ch['number']}</span></nav>
-  <header class="chapter-banner">
-    <div class="chapter-banner-main">
-      <p class="eyebrow eyebrow-light">{html.escape(ch['module'])} · Capítulo {ch['number']} de {len(CHAPTERS)}</p>
-      <h1>{html.escape(ch['title'])}</h1>
-      <p class="chapter-summary">{html.escape(ch['summary'])}</p>
-      <div class="meta-chips" aria-label="Informações do capítulo">
-        <span>{ICONS['book']} {html.escape(ch['activity'])}</span>
-        <span>{ICONS['target']} {html.escape(ch['objective'])}</span>
-        <span>≈ {ch.get('reading_minutes', 1)} min de leitura · prática à parte</span><span>{len(heads)} seções</span><span>Django 5.2 LTS</span><span>VS Code</span>
-      </div>
-    </div>
-    <div class="chapter-banner-side">
-      <span class="banner-number" aria-hidden="true">{ch['number']}</span>
-      <p><strong data-chapter-status="{ch['slug']}">Não iniciado</strong><span>{html.escape(ch['scope'])}</span><span data-remaining-chapters>Faltam {len(CHAPTERS) - index} capítulos contando este</span></p>
-      <button type="button" class="toc-open-btn" data-open-toc aria-expanded="false" aria-controls="toc">{ICONS['toc']} Nesta página</button>
-    </div>
+  <header class="chapter-head">
+    <p class="eyebrow">{html.escape(ch['module'])} · Capítulo {ch['number']} de {len(CHAPTERS)} · <span data-chapter-status="{ch['slug']}">Não iniciado</span></p>
+    <h1>{html.escape(ch['title'])}</h1>
+    <p class="chapter-summary">{html.escape(ch['summary'])}</p>
+    <p class="chapter-meta">Objetivo: {html.escape(ch['objective'])} · ≈ {ch.get('reading_minutes', 1)} min de leitura, prática à parte · <a href="{CURSO}" target="_blank" rel="noopener noreferrer">curso oficial<span class="sr-only"> (abre em nova aba)</span></a> · <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">erros rápidos</a></p>
   </header>
 
-  <section class="study-strip" aria-label="Como usar este capítulo com a aula">
-    <div class="study-strip-title">{ICONS['play']}<div><strong>Fluxo deste guia</strong><span>Pause quando o código aparecer, faça no VS Code, confira o checkpoint e volte ao vídeo.</span></div></div>
-    <ol aria-label="Vídeo, material, guia e VS Code">
-      <li><strong>1</strong><span>Vídeo do IF Goiano</span></li>
-      <li><strong>2</strong><span>Material da aula</span></li>
-      <li><strong>3</strong><span>Guia: assimilar e adaptar</span></li>
-      <li><strong>4</strong><span>Programar no VS Code</span></li>
-    </ol>
-    <a href="{CURSO}" target="_blank" rel="noopener noreferrer">Abrir curso oficial {ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
-  </section>
+  <div class="steps-bar" data-steps-bar>
+    <p class="steps-indicator" data-steps-indicator aria-live="polite">Passo 1 de 1</p>
+    <div class="steps-actions">
+      <button type="button" class="btn btn-ghost btn-small" data-steps-toggle aria-pressed="true">Ver capítulo inteiro</button>
+    </div>
+  </div>
 
-  <section class="scan-grid" aria-label="Resumo escaneável do capítulo">
-    <article class="scan-card scan-objective"><p>Objetivo</p><strong>{html.escape(ch['objective'])}</strong><span>Escopo: {html.escape(ch['scope'])}. Ao final: <a href="#missao-pratica">missão prática</a>. Depois: {html.escape(next_ch["title"]) if next_ch else "revisar o projeto final"}.</span></article>
-    <article class="scan-card"><p>Marcos do capítulo</p><ol class="milestone-list">{milestone_items}</ol></article>
-    <article class="scan-card scan-adapted"><p>Adaptação · no vídeo → aqui</p><ul class="adaptation-list">{adaptation_items}</ul></article>
-  </section>
-
-  <div class="chapter-layout">
-    <div class="lesson-surface">
-      <div class="prose">
+  <div class="lesson-surface">
+    <div class="prose" data-steps-content>
 {body}
-      </div>
-      {mission_html(ch)}
-      {minigame_html(ch)}
-      <section class="notes-card" aria-labelledby="anotacoes-{ch['slug']}">
-        <div class="notes-head">
-          <div><p class="eyebrow">Seu caderno</p><h2 id="anotacoes-{ch['slug']}">Anotações deste capítulo</h2></div>
-          <span data-notes-status>Salva automaticamente neste navegador</span>
-        </div>
-        <label class="sr-only" for="notas-{ch['slug']}">Anotações do capítulo {ch['number']}</label>
-        <textarea id="notas-{ch['slug']}" data-notes-for="{ch['slug']}" rows="6" placeholder="Ex.: erro que apareceu, comando que funcionou, dúvida para revisar depois…"></textarea>
-        <div class="notes-actions">
-          <p>Fica só neste aparelho e neste navegador. Não vai para o GitHub.</p>
-          <button type="button" class="btn btn-ghost btn-small" data-notes-clear="{ch['slug']}">Limpar anotações</button>
-        </div>
-      </section>
-      <section class="done-card" aria-label="Concluir capítulo">
-        <div><p class="eyebrow">Fechar a aula</p><h2>Terminou este capítulo?</h2><p>Concluir exige missão prática com checks + “Funcionou”. Você pode ler e navegar para os próximos capítulos sem concluir este.</p></div>
-        <button type="button" class="done-btn" data-done-toggle="{ch['slug']}" aria-pressed="false">{ICONS['check']}<span>Marcar como concluído</span></button>
-      </section>
-      <nav class="pager" aria-label="Aula anterior e próxima">{prev_link}{next_link}</nav>
     </div>
 
-    <aside class="toc" id="toc" aria-label="Painel do capítulo">
-      <div class="resize-handle handle-toc" data-resize="toc" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar painel do capítulo. Use as setas do teclado ou arraste. Duplo clique restaura o padrão." aria-valuemin="180" aria-valuemax="340" aria-valuenow="240" title="Arraste para redimensionar · duplo clique restaura"></div>
-      <div class="toc-head">
-        <p>Painel da aula</p>
-        <button type="button" class="rail-btn" data-collapse-toc aria-expanded="true" aria-controls="toc" aria-label="Recolher painel do capítulo" title="Recolher painel">{ICONS['collapse-right']}</button>
-        <button type="button" class="rail-btn toc-close" data-close-toc aria-label="Fechar painel do capítulo">{ICONS['close']}</button>
+    <nav class="steps-nav" data-steps-nav aria-label="Navegação por passos">
+      <button type="button" class="btn btn-ghost" data-step-prev>← Anterior</button>
+      <div class="steps-check">
+        <span>Terminou este passo?</span>
+        <button type="button" class="btn btn-primary" data-step-ok>Deu certo</button>
+        <button type="button" class="btn btn-ghost" data-step-error>Deu erro</button>
       </div>
-      <div class="toc-panel-content">
-        <section class="toc-card toc-progress-card" aria-label="Progresso">
-          <div class="toc-card-head"><span>Progresso geral</span><strong data-progress-percent>0%</strong></div>
-          <div class="progress-track" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
-          <p><span data-progress-label>0 de {len(CHAPTERS)}</span> capítulos concluídos</p>
-          <p class="toc-scales">Checks da missão: <strong data-mission-count="{ch['slug']}">0</strong> · capítulo: <strong data-chapter-status="{ch['slug']}">Não iniciado</strong></p>
-          <p class="toc-reading">Leitura desta página: <strong data-reading-label>0%</strong></p>
-        </section>
-        <section class="toc-card" aria-label="Nesta página">
-          <h2>Nesta página</h2>
-          <ol class="toc-list">{toc_items}</ol>
-        </section>
-        <section class="toc-card" aria-label="Recursos do capítulo">
-          <h2>Recursos</h2>
-          <nav class="resource-list" aria-label="Recursos do capítulo">
-            <a href="{CURSO}" target="_blank" rel="noopener noreferrer">{ICONS['play']}<span>Curso oficial</span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
-            <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer">{ICONS['code']}<span>Código por etapa</span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
-            <a href="{REPO}/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">{ICONS['book']}<span>Projeto final</span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
-            <a href="#missao-pratica">{ICONS['target']}<span>Missão prática</span></a>
-            <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">{ICONS['note']}<span>Erros rápidos</span></a>
-          </nav>
-        </section>
-        <button type="button" class="done-btn done-btn-panel" data-done-toggle="{ch['slug']}" aria-pressed="false">{ICONS['check']}<span>Marcar como concluído</span></button>
+      <button type="button" class="btn btn-ghost" data-step-next>Próximo →</button>
+    </nav>
+
+    {mission_html(ch)}
+    {minigame_html(ch)}
+    <section class="notes-card" aria-labelledby="anotacoes-{ch['slug']}">
+      <div class="notes-head">
+        <h2 id="anotacoes-{ch['slug']}">Anotações deste capítulo</h2>
+        <span data-notes-status>Salva automaticamente neste navegador</span>
       </div>
-      <span class="toc-rail-label" aria-hidden="true">Painel da aula</span>
-    </aside>
+      <label class="sr-only" for="notas-{ch['slug']}">Anotações do capítulo {ch['number']}</label>
+      <textarea id="notas-{ch['slug']}" data-notes-for="{ch['slug']}" rows="4" placeholder="Ex.: erro que apareceu, comando que funcionou, dúvida para revisar depois…"></textarea>
+      <div class="notes-actions">
+        <p>Fica só neste aparelho e neste navegador.</p>
+        <button type="button" class="btn btn-ghost btn-small" data-notes-clear="{ch['slug']}">Limpar anotações</button>
+      </div>
+    </section>
+    <section class="done-card" aria-label="Concluir capítulo">
+      <div><h2>Terminou este capítulo?</h2><p>Concluir exige missão prática com checks + “Funcionou”. Você pode ler os próximos sem concluir este.</p></div>
+      <button type="button" class="done-btn" data-done-toggle="{ch['slug']}" aria-pressed="false">{ICONS['check']}<span>Marcar como concluído</span></button>
+    </section>
+    <nav class="pager" aria-label="Capítulo anterior e próximo">{prev_link}{next_link}</nav>
   </div>
 </article>"""
     return shell(title=f"{ch['title']} · Guia Django", description=ch["summary"],
@@ -1083,99 +1015,51 @@ def home_page(intro_text: str) -> str:
 <a class="chapter-row" href="capitulos/{ch['slug']}.html" data-chapter-card="{ch['slug']}">
   <span class="row-number" aria-hidden="true">{ch['number']}</span>
   <span class="row-main">
-    <span class="row-kicker">{html.escape(ch['module'])} · {html.escape(ch['activity'])}</span>
     <strong>{html.escape(ch['title'])}</strong>
     <span>{html.escape(ch['summary'])}</span>
-    <span class="row-objective">{ICONS['target']} Objetivo: {html.escape(ch['objective'])}</span>
-    <span class="row-reading">≈ {ch.get('reading_minutes', 1)} min de leitura · prática à parte · {ch.get('section_count', 0)} seções</span>
   </span>
-  <span class="row-side">
-    <span class="status-pill" data-status-pill="{ch['slug']}">Não iniciado</span>
-    <span class="row-scope">{html.escape(ch['scope'])}</span>
-  </span>
+  <span class="status-pill" data-status-pill="{ch['slug']}">Não iniciado</span>
   <span class="row-check" data-check-for="{ch['slug']}" aria-hidden="true">{ICONS['check']}</span>
-  <span class="row-arrow" aria-hidden="true">{ICONS['arrow']}</span>
 </a>""")
     main = f"""
-<section class="course-hero" aria-labelledby="titulo-curso">
-  <div class="course-hero-main">
-    <p class="eyebrow eyebrow-light">Ambiente de estudo · Curso do IF Goiano</p>
-    <h1 id="titulo-curso">Django sem brigar com o ambiente.</h1>
-    <p class="hero-adaptation"><strong>No vídeo:</strong> Ubuntu · PyCharm · Django antigo <span aria-hidden="true">→</span> <strong>aqui:</strong> Windows · VS Code · Django 5.2</p>
-    <p class="hero-lead">Acompanhe os vídeos e o material do curso com uma trilha clara no VS Code: objetivo de cada capítulo, passo a passo, código corrigido, resultado esperado e ajuda rápida quando algo quebra.</p>
-    <div class="meta-chips" aria-label="Informações do guia">
-      <span>8 capítulos</span><span>Módulos 1–4</span><span>Django 5.2 LTS</span><span>Windows 11 + VS Code</span><span>Projeto final comentado</span>
-    </div>
-    <div class="hero-actions">
-      <a class="btn btn-lime" data-continue-link href="capitulos/comecando.html"><span data-continue-label>Começar a trilha</span> {ICONS['arrow']}</a>
-      <a class="btn btn-outline-light" href="{CURSO}" target="_blank" rel="noopener noreferrer">Abrir curso oficial {ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
-    </div>
-    <p class="continue-note" data-continue-note>Seu progresso fica salvo neste navegador.</p>
+<section class="home-hero" aria-labelledby="titulo-curso">
+  <p class="eyebrow">Curso do IF Goiano · Windows · VS Code · Django 5.2</p>
+  <h1 id="titulo-curso">Django sem brigar com o ambiente.</h1>
+  <p class="hero-lead">Guia para acompanhar os vídeos e o material do curso: um capítulo de cada vez, com o que muda do vídeo (Ubuntu e PyCharm) para o seu computador.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" data-continue-link href="capitulos/comecando.html"><span data-continue-label>Começar a trilha</span> {ICONS['arrow']}</a>
+    <a class="btn btn-ghost" href="{CURSO}" target="_blank" rel="noopener noreferrer">Curso oficial<span class="sr-only"> (abre em nova aba)</span></a>
   </div>
-  <aside class="course-progress-card" aria-label="Seu progresso no guia">
-    <p class="progress-card-kicker">Seu progresso</p>
-    <div class="progress-big"><strong data-progress-percent>0%</strong><span><span data-progress-label>0 de {len(CHAPTERS)}</span> capítulos</span></div>
-    <div class="progress-track progress-track-large" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
-    <dl class="progress-facts">
-      <div><dt>Onde você está</dt><dd data-current-place>Começo da trilha</dd></div>
-      <div><dt>Próximo passo</dt><dd data-next-step>Capítulo 01 · Começando</dd></div>
-      <div><dt>Faltam</dt><dd data-remaining>8 capítulos</dd></div>
-      <div><dt>Checkpoints</dt><dd data-checkpoints-total>0 checks de missão</dd></div>
-      <div><dt>Revisão jogando</dt><dd><span data-xp-total>0 XP</span> de minigames</dd></div>
-    </dl>
-    <div class="progress-tools" aria-label="Meu progresso neste navegador">
-      <p><strong>Meu progresso neste navegador</strong><span>Sem conta e sem e-mail: fica só neste aparelho. Exporte para levar para outro navegador ou guardar uma cópia.</span></p>
-      <div class="progress-tools-actions">
-        <button type="button" class="btn btn-ghost btn-small" data-export-progress>Exportar progresso</button>
-        <label class="btn btn-ghost btn-small import-label">Importar progresso<input type="file" accept="application/json,.json" data-import-progress hidden></label>
-        <a class="btn btn-ghost btn-small" href="certificado.html">Certificado do guia</a>
-      </div>
-      <p class="progress-tools-status" data-progress-tools-status aria-live="polite"></p>
-    </div>
-  </aside>
+  <p class="progress-line">Progresso: <strong><span data-progress-percent>0%</span> · <span data-progress-label>0 de {len(CHAPTERS)}</span> capítulos</strong> · <span data-continue-note>salvo neste navegador</span></p>
+  <div class="progress-track progress-track-slim" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
 </section>
 
-<div class="dashboard-grid">
-  <section class="path-section" id="trilha" aria-labelledby="caminho">
-    <div class="section-head">
-      <div><p class="eyebrow">Trilha de estudo</p><h2 id="caminho">Currículo do guia</h2></div>
-      <p>Um capítulo de cada vez, junto da aula. O status muda quando você visita e marca a conclusão.</p>
-    </div>
-    <div class="chapter-list">{''.join(rows)}</div>
-  </section>
+<section class="path-section" id="trilha" aria-labelledby="caminho">
+  <h2 id="caminho">Capítulos</h2>
+  <div class="chapter-list">{''.join(rows)}</div>
+</section>
 
-  <aside class="dashboard-side" id="recursos" aria-label="Recursos e atalhos">
-    <section class="side-card side-card-dark">
-      <p class="eyebrow eyebrow-light">Método</p>
-      <h2>Vídeo → material → guia → VS Code</h2>
-      <ol class="method-list">
-        <li><strong>Vídeo do IF Goiano</strong><span>Assista à aula oficial.</span></li>
-        <li><strong>Material</strong><span>Leia o texto da aula.</span></li>
-        <li><strong>Guia</strong><span>Assimile e veja o que foi adaptado.</span></li>
-        <li><strong>VS Code</strong><span>Faça a missão e confira o resultado.</span></li>
-      </ol>
-      <p class="method-note">O laboratório rápido é só simulação. Projeto de verdade roda no VS Code.</p>
-    </section>
-    <section class="side-card">
-      <p class="eyebrow">Recursos</p>
-      <h2>Material de apoio</h2>
-      <nav class="resource-list resource-list-large" aria-label="Material de apoio">
-        <a href="{REPO}/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">{ICONS['book']}<span><strong>Projeto final</strong><small>Sistema completo e comentado</small></span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
-        <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer">{ICONS['code']}<span><strong>Código por etapa</strong><small>Confira cada fase</small></span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
-        <a href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">{ICONS['note']}<span><strong>Erros rápidos</strong><small>Procure pelo sintoma</small></span></a>
-        <a href="{CURSO}" target="_blank" rel="noopener noreferrer">{ICONS['play']}<span><strong>Curso oficial</strong><small>Vídeos e material do IF Goiano</small></span>{ICONS['external']}<span class="sr-only"> (abre em nova aba)</span></a>
-      </nav>
-    </section>
-    <section class="side-card help-card">
-      <p class="eyebrow">Travou?</p>
-      <h2>Busque pelo erro</h2>
-      <p>Experimente <button type="button" class="inline-search" data-search-term="NoReverseMatch">NoReverseMatch</button>, <button type="button" class="inline-search" data-search-term="ExecutionPolicy">ExecutionPolicy</button> ou <button type="button" class="inline-search" data-search-term="TemplateDoesNotExist">TemplateDoesNotExist</button>.</p>
-    </section>
-  </aside>
-</div>
+<section class="home-links" id="recursos" aria-label="Recursos">
+  <h2>Recursos</h2>
+  <p>
+    <a href="{REPO}/tree/main/projeto-final" target="_blank" rel="noopener noreferrer">Projeto final<span class="sr-only"> (abre em nova aba)</span></a> ·
+    <a href="{REPO}/tree/main/etapas" target="_blank" rel="noopener noreferrer">Código por etapa<span class="sr-only"> (abre em nova aba)</span></a> ·
+    <a href="capitulos/adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">Erros rápidos</a> ·
+    <a href="certificado.html">Certificado do guia</a>
+  </p>
+  <p>Travou num erro? Busque pelo sintoma no topo, ex.: <button type="button" class="inline-search" data-search-term="NoReverseMatch">NoReverseMatch</button>, <button type="button" class="inline-search" data-search-term="CSRF verification failed">CSRF verification failed</button>, <button type="button" class="inline-search" data-search-term="OperationalError">OperationalError</button>.</p>
+  <div class="progress-tools" aria-label="Meu progresso neste navegador">
+    <p>Progresso fica só neste navegador, sem conta. <span data-checkpoints-total hidden></span><span data-xp-total hidden></span><span data-current-place hidden></span><span data-next-step hidden></span><span data-remaining hidden></span></p>
+    <div class="progress-tools-actions">
+      <button type="button" class="btn btn-ghost btn-small" data-export-progress>Exportar progresso</button>
+      <label class="btn btn-ghost btn-small import-label">Importar progresso<input type="file" accept="application/json,.json" data-import-progress hidden></label>
+    </div>
+    <p class="progress-tools-status" data-progress-tools-status aria-live="polite"></p>
+  </div>
+</section>
 
 <section class="intro-section" aria-labelledby="sobre-guia">
-  <div class="section-head"><div><p class="eyebrow">Antes de começar</p><h2 id="sobre-guia">Sobre este guia</h2></div></div>
+  <h2 id="sobre-guia">Sobre este guia</h2>
   <div class="prose intro-prose">{intro_html}</div>
 </section>"""
     return shell(title="Guia Django do IF Goiano no VS Code",
