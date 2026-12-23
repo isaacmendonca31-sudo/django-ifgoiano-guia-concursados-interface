@@ -48,8 +48,8 @@ estados ficam salvos no navegador; duplo clique na borda restaura o padrão.
   copia MP4: marcador `[[video:arquivo.mp4]]` numa linha do capítulo vira
   player se o arquivo existir em `docs/videos/`, ou cartão honesto de
   "vídeo em preparação" se ainda não existir. Marcador fora do manifesto
-  ou de outro capítulo aborta a geração. Legenda/transcrição constam no
-  manifesto como pendentes até existirem de verdade.
+  ou de outro capítulo aborta a geração. As legendas já estão embutidas nos vídeos;
+  o manifesto registra isso em cada item.
 - **Progresso:** tudo no navegador (`localStorage`, chaves
   `guia-django-*`), sem conta e sem e-mail. Exportar/importar usa JSON
   versionado (`formato: guia-django-progresso`, `versao: 4`) só com essas

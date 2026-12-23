@@ -380,14 +380,14 @@ def video_html(arquivo: str) -> str:
     if (SAIDA / "videos" / arquivo).is_file():
         return f"""
       <figure class="video">
-        <figcaption><strong>Vídeo de revisão · {titulo}</strong><span>Assista ao lado do VS Code, pausando para fazer junto.{dur_txt} Legenda/transcrição: {html.escape(str(info.get('legenda', 'pendente')))}.</span></figcaption>
+        <figcaption><strong>Vídeo de revisão · {titulo}</strong><span>Assista ao lado do VS Code, pausando para fazer junto.{dur_txt} Legenda embutida no vídeo.</span></figcaption>
         <video controls preload="metadata" playsinline src="../videos/{html.escape(arquivo, quote=True)}"></video>
       </figure>"""
     return f"""
       <aside class="video video-pending" aria-label="Vídeo de revisão em preparação: {titulo}">
         <p class="eyebrow">Vídeo de revisão · em preparação</p>
         <strong>{titulo}</strong>
-        <p>Este vídeo curto (colaboração de Luis Renato) ainda está sendo comprimido e conferido, com legenda pendente. Por enquanto, siga pelo texto desta seção e pelo vídeo oficial do curso.</p>
+        <p>Este vídeo curto (colaboração de Luis Renato) ainda está sendo comprimido e conferido. Por enquanto, siga pelo texto desta seção e pelo vídeo oficial do curso.</p>
       </aside>"""
 
 
@@ -854,7 +854,7 @@ def chapter_menu(prefix: str, current: str | None) -> str:
         items.append(
             f'<li><a class="menu-link{cls}" href="{prefix}capitulos/{ch["slug"]}.html"{cur}>'
             f'<span class="menu-num" aria-hidden="true">{ch["number"]}</span>'
-            f'<span class="menu-main">{html.escape(ch["short"])}<small data-status-for="{ch["slug"]}">Não iniciado</small></span>'
+            f'<span class="menu-main">{html.escape(ch["short"])}<small><span data-status-for="{ch["slug"]}">Não iniciado</span> · {ch.get("time_label", "")}</small></span>'
             f'<span class="menu-check" data-check-for="{ch["slug"]}" aria-hidden="true">{ICONS["check"]}</span></a></li>'
         )
     return f"""
@@ -952,7 +952,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
     <p class="eyebrow">{html.escape(ch['module'])} · Capítulo {ch['number']} de {len(CHAPTERS)} · <span data-chapter-status="{ch['slug']}">Não iniciado</span></p>
     <h1>{html.escape(ch['title'])}</h1>
     <p class="lead">{html.escape(ch['summary'])}</p>
-    <p class="meta">Objetivo: {html.escape(ch['objective'])} · ≈ {ch.get('reading_minutes', 1)} min de leitura, prática à parte · <a href="{CURSO}" target="_blank" rel="noopener noreferrer">curso oficial<span class="sr-only"> (abre em nova aba)</span></a> · <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">erros rápidos</a></p>
+    <p class="meta">Objetivo: {html.escape(ch['objective'])} · {ch.get('time_label', '')}, prática à parte · <a href="{CURSO}" target="_blank" rel="noopener noreferrer">curso oficial<span class="sr-only"> (abre em nova aba)</span></a> · <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">erros rápidos</a></p>
   </header>
   <div class="steps-bar" data-steps-bar>
     <p class="steps-indicator" data-steps-indicator aria-live="polite">Passo 1 de 1</p>
@@ -998,7 +998,7 @@ def home_page(intro_text: str) -> str:
 <li><a class="chapter-row" href="capitulos/{ch['slug']}.html" data-chapter-card="{ch['slug']}">
   <span class="row-number" aria-hidden="true">{ch['number']}</span>
   <span class="row-main"><strong>{html.escape(ch['title'])}</strong><span>{html.escape(ch['summary'])}</span></span>
-  <span class="row-status" data-status-pill="{ch['slug']}">Não iniciado</span>
+  <span class="row-status"><span data-status-pill="{ch['slug']}">Não iniciado</span><small class="row-time">{ch.get('time_label', '')}</small></span>
 </a></li>""")
     main = f"""
 <section class="home">
@@ -1108,7 +1108,14 @@ def main() -> None:
     ASSET_VERSION = digest.hexdigest()[:12]
     for ch in CHAPTERS:
         words = len(plain(texts[ch["slug"]]).split())
-        ch["reading_minutes"] = max(1, round(words / 170))
+        ch["reading_minutes"] = max(1, round(words / 200))
+        video_secs = [v["duracao_segundos"] for v in VIDEOS.values()
+                      if v.get("capitulo") == ch["slug"] and isinstance(v.get("duracao_segundos"), (int, float))]
+        ch["video_minutes"] = round(sum(video_secs) / 60) if video_secs else 0
+        if ch["video_minutes"]:
+            ch["time_label"] = f"≈ {ch['reading_minutes'] + ch['video_minutes']} min (leitura + vídeo)"
+        else:
+            ch["time_label"] = f"≈ {ch['reading_minutes']} min de leitura"
         ch["section_count"] = len([h for h in headings_of(texts[ch["slug"]], ch["offset"]) if h[0] <= 3])
     for ch in CHAPTERS:
         for _level, _title, anchor in headings_of(texts[ch["slug"]], ch["offset"]):
