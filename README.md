@@ -13,7 +13,7 @@ o SUAP.
 > Aqui você não encontra vídeos, slides nem arquivos do curso. O texto, o
 > código e o CSS são próprios, simples e comentados, sem depender de CDN.
 > Os vídeos curtos de revisão do mini site são produção própria do guia
-> (colaboração de Luis Renato), um por seção, com legenda ainda pendente.
+> (colaboração de Luis Renato), um por seção, com legenda embutida no vídeo.
 > A ideia é você ler e comparar com o código que escrever seguindo as aulas.
 
 ## Ler no mini site
