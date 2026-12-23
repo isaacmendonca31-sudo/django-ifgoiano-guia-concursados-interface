@@ -949,6 +949,7 @@ def chapter_page(ch: dict, text: str, index: int) -> str:
                  if next_ch else f'<a href="{REPO}" target="_blank" rel="noopener noreferrer">Repositório de referência →<span class="sr-only"> (abre em nova aba)</span></a>')
     main = f"""
 <article class="chapter">
+  <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Capítulo {ch['number']}: {html.escape(ch['short'])}</span></nav>
   <header class="chapter-head">
     <p class="eyebrow">{html.escape(ch['module'])} · Capítulo {ch['number']} de {len(CHAPTERS)} · <span data-chapter-status="{ch['slug']}">Não iniciado</span></p>
     <h1>{html.escape(ch['title'])}</h1>
@@ -1028,7 +1029,7 @@ def home_page(intro_text: str) -> str:
   <p class="hero-lead">Guia para acompanhar os vídeos e o material do curso: um capítulo de cada vez, com o que muda do vídeo (Ubuntu e PyCharm) para o seu computador.</p>
   <div class="hero-actions">
     <a class="btn btn-primary" data-continue-link href="capitulos/comecando.html"><span data-continue-label>Começar a trilha</span> {ICONS['arrow']}</a>
-    <a class="btn btn-ghost" href="{CURSO}" target="_blank" rel="noopener noreferrer">Curso oficial<span class="sr-only"> (abre em nova aba)</span></a>
+    <a class="hero-secondary" href="{CURSO}" target="_blank" rel="noopener noreferrer">ou abra o curso oficial<span class="sr-only"> (abre em nova aba)</span></a>
   </div>
   <p class="progress-line">Progresso: <strong><span data-progress-percent>0%</span> · <span data-progress-label>0 de {len(CHAPTERS)}</span> capítulos</strong> · <span data-continue-note>salvo neste navegador</span></p>
   <div class="progress-track progress-track-slim" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="{len(CHAPTERS)}" aria-valuenow="0" data-progress-bar><span></span></div>
