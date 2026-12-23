@@ -1306,3 +1306,22 @@ textarea{border:1px solid var(--line-strong);border-radius:8px;background:var(--
 .nav-link:hover{background:var(--surface-2);color:var(--ink)}
 .nav-link.is-current{background:var(--primary-soft);color:var(--primary-strong)}
 .nav-status,.sidebar-progress{color:var(--muted)}
+
+/* v6.2 — ocupar a página: medida larga, tipo maior, sem desperdício.
+   Equilíbrio: linha confortável sem encolher o conteúdo na tela. */
+body{font-size:18px;line-height:1.65}
+.chapter,.home-hero,.path-section,.home-links,.intro-section,.cert-page{
+  max-width:1080px}
+.prose{max-width:none}
+.home-hero h1{font-size:clamp(2.4rem,5.5vw,3.8rem)}
+.chapter-head h1{font-size:clamp(2.1rem,5vw,3.2rem)}
+.hero-lead,.chapter-summary{font-size:1.28rem}
+h2{font-size:1.8rem}
+h3{font-size:1.38rem}
+.row-main strong{font-size:1.32rem}
+.chapter-row{padding:26px 10px}
+.btn-primary{padding:16px 32px;font-size:1.12rem}
+.codeblock pre{font-size:.98rem}
+@media(min-width:1500px){
+  .chapter,.home-hero,.path-section,.home-links,.intro-section,.cert-page{max-width:1180px}
+}
