@@ -1297,3 +1297,12 @@ textarea{border:1px solid var(--line-strong);border-radius:8px;background:var(--
   .hero-actions{flex-direction:column;align-items:stretch}
   .hero-secondary{text-align:center}
 }
+
+/* v6.1 — sidebar clara: texto escuro sobre surface (contraste AA) */
+.sidebar{color:var(--ink)}
+.sidebar .brand,.sidebar .brand strong{color:var(--ink)}
+.sidebar .brand small,.sidebar-section{color:var(--muted)}
+.nav-link{color:var(--ink)}
+.nav-link:hover{background:var(--surface-2);color:var(--ink)}
+.nav-link.is-current{background:var(--primary-soft);color:var(--primary-strong)}
+.nav-status,.sidebar-progress{color:var(--muted)}
