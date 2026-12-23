@@ -375,3 +375,48 @@ textarea{width:100%;padding:14px;border:1px solid var(--line-strong);border-radi
 /* Destaque temporário do termo vindo da busca + tempo estimado */
 mark.search-hit{background:color-mix(in srgb,var(--accent) 45%,transparent);color:inherit;padding:0 1px;border-radius:2px}
 .row-time{display:block;font-size:.85rem}
+
+/* caixa do que falta para concluir */
+.done-main{flex:1 1 420px;min-width:min(100%,420px)}
+.done-requirements{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 18px;margin:14px 0}
+.done-req-title{font-weight:700;color:var(--ink)!important;margin:0!important;max-width:none!important}
+.done-req-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.done-req-list li{color:var(--muted)}
+.done-req-list li.is-ok{color:var(--ink)}
+.done-btn.is-ready{background:var(--primary);color:#fff}
+html[data-theme="dark"] .done-btn.is-ready{color:var(--panel)}
+
+/* menu lateral recolhível (desktop): vira barra vertical estreita */
+.menu-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.menu-head .menu-progress{margin:0}
+.menu-collapse-btn{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;
+  border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted)}
+.menu-collapse-btn:hover{background:var(--surface-2);color:var(--ink)}
+.menu-collapse-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+.progress-vertical{display:none}
+@media(max-width:1020px){.menu-collapse-btn{display:none}}
+@media(min-width:1021px){
+  .layout{transition:grid-template-columns .25s ease}
+  .chapter-menu{transition:padding .25s ease}
+  html[data-menu="recolhido"] .layout{grid-template-columns:64px minmax(0,1fr)}
+  html[data-menu="recolhido"] .chapter-menu{padding:28px 8px 32px}
+  html[data-menu="recolhido"] .menu-head{flex-direction:column-reverse;gap:12px}
+  html[data-menu="recolhido"] .menu-collapse-btn svg{transform:scaleX(-1)}
+  html[data-menu="recolhido"] .menu-progress{text-align:center;font-weight:800;color:var(--ink)}
+  html[data-menu="recolhido"] .menu-progress-full,
+  html[data-menu="recolhido"] .menu-main{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  html[data-menu="recolhido"] .progress-track{display:none}
+  html[data-menu="recolhido"] .progress-vertical{display:block;position:relative;width:6px;height:120px;
+    margin:16px auto 20px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+  .progress-vertical span{position:absolute;left:0;right:0;bottom:0;height:0;
+    background:var(--primary);border-radius:99px;transition:height .3s}
+  html[data-menu="recolhido"] .menu-link{position:relative;justify-content:center;padding:12px 4px}
+  html[data-menu="recolhido"] .menu-num{font-size:1.02rem}
+  html[data-menu="recolhido"] .menu-check{position:absolute;top:3px;right:3px}
+  html[data-menu="recolhido"] .menu-check svg{width:14px;height:14px}
+  html[data-menu="recolhido"] .home,
+  html[data-menu="recolhido"] .chapter,
+  html[data-menu="recolhido"] .cert-page{max-width:1180px}
+}

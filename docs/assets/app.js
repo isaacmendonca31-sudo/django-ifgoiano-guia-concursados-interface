@@ -67,6 +67,9 @@
       const fill = bar.querySelector("span");
       if (fill) fill.style.width = `${(count / chapterIds.length) * 100}%`;
     });
+    $$("[data-progress-vertical-fill]").forEach((fill) => {
+      fill.style.height = `${(count / chapterIds.length) * 100}%`;
+    });
     $$("[data-done-toggle]").forEach((btn) => {
       const isDone = done.has(btn.dataset.doneToggle);
       btn.setAttribute("aria-pressed", String(isDone));
@@ -693,6 +696,26 @@
         ? (alreadyDone ? "Desmarcar capítulo concluído" : "Marcar capítulo como concluído")
         : "Complete os checks da missão e marque “Funcionou” para concluir";
       btn.classList.toggle("is-gated", !enabled);
+      btn.classList.toggle("is-ready", ready && !alreadyDone);
+    });
+    $$(`[data-done-requirements="${slug}"]`).forEach((box) => {
+      if (alreadyDone) {
+        box.innerHTML = "<p class=\"done-req-title\">Capítulo concluído ✓</p>";
+        return;
+      }
+      if (ready) {
+        box.innerHTML = "<p class=\"done-req-title\">Tudo feito — pode concluir ✓</p>";
+        return;
+      }
+      const items = boxes.map((check) => {
+        const text = check.closest("label")?.querySelector("span")?.textContent?.trim() || "Check da missão";
+        const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+        return `<li class="${check.checked ? "is-ok" : ""}"><span aria-hidden="true">${check.checked ? "☑" : "☐"}</span> ${safe}</li>`;
+      });
+      const gateText = $(`[data-mission-worked="${slug}"]`)?.closest("fieldset")?.querySelector("legend")?.textContent?.trim() || "Seu código funcionou?";
+      const workedOk = worked === "sim";
+      items.push(`<li class="${workedOk ? "is-ok" : ""}"><span aria-hidden="true">${workedOk ? "☑" : "☐"}</span> Responder “Funcionou” em: ${gateText}</li>`);
+      box.innerHTML = `<p class="done-req-title">Para concluir este capítulo, falta:</p><ul class="done-req-list">${items.join("")}</ul>`;
     });
     $$(`[data-mission-status="${slug}"]`).forEach((el) => {
       if (alreadyDone) el.textContent = "Capítulo concluído. Você pode desmarcar para revisar; a missão continua salva.";
@@ -808,6 +831,24 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePalette(); });
   applyPrefs();
+
+  /* Menu lateral recolhível (desktop; no mobile continua gaveta) */
+  const collapseBtn = $("[data-collapse-menu]");
+  const syncCollapseBtn = () => {
+    const collapsed = document.documentElement.dataset.menu === "recolhido";
+    collapseBtn?.setAttribute("aria-expanded", String(!collapsed));
+    collapseBtn?.setAttribute("aria-label", collapsed ? "Expandir menu de capítulos" : "Recolher menu de capítulos");
+    collapseBtn?.setAttribute("title", collapsed ? "Expandir menu" : "Recolher menu");
+  };
+  syncCollapseBtn();
+  collapseBtn?.addEventListener("click", () => {
+    const collapsed = document.documentElement.dataset.menu !== "recolhido";
+    if (collapsed) document.documentElement.dataset.menu = "recolhido";
+    else delete document.documentElement.dataset.menu;
+    prefs.menuRecolhido = collapsed;
+    writeJson(PREF_KEY, prefs);
+    syncCollapseBtn();
+  });
 
   /* Exportar / importar progresso (formato versionado, só chaves do guia) */
   const status = $("[data-progress-tools-status]");
