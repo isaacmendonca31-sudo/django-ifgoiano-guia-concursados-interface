@@ -6,83 +6,64 @@
 <title>Preparar o computador · Guia Django</title>
 <meta name="description" content="Python, VS Code, .venv, dependências, Git, SQLite e o caminho opcional com PostgreSQL — sem instalar as versões antigas do material.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'%3E%3Crect x='1' y='1' width='43' height='43' rx='9' fill='%230b2e5c'/%3E%3Cg fill='%23bcd6ff'%3E%3Crect x='7' y='7' width='9.5' height='9.5' rx='2'/%3E%3Crect x='18' y='7' width='9.5' height='9.5' rx='2'/%3E%3Crect x='7' y='18' width='9.5' height='9.5' rx='2'/%3E%3Crect x='29' y='18' width='9.5' height='9.5' rx='2'/%3E%3Crect x='7' y='29' width='9.5' height='9.5' rx='2'/%3E%3Crect x='18' y='29' width='9.5' height='9.5' rx='2'/%3E%3Crect x='29' y='29' width='9.5' height='9.5' rx='2'/%3E%3C/g%3E%3Ccircle cx='33.8' cy='11.8' r='4.8' fill='%23fdb022'/%3E%3C/svg%3E">
-<script>try{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){var lw=Math.min(360,Math.max(220,Number(l.leftW)||264));var tw=Math.min(340,Math.max(180,Number(l.tocW)||240));document.documentElement.style.setProperty('--sidebar-w',lw+'px');document.documentElement.style.setProperty('--toc-w',tw+'px');}var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';var pals=['azul','verde','roxo','laranja','rosa','turquesa','dourado','grafite'];if(pals.indexOf(pr.paleta)>=0)document.documentElement.dataset.paleta=pr.paleta;}}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=e80e77a8ac73">
+<script>try{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';var pals=['azul','verde','roxo','laranja','rosa','turquesa','dourado','grafite'];if(pals.indexOf(pr.paleta)>=0)document.documentElement.dataset.paleta=pr.paleta;}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css?v=327e3e0a2360">
 </head>
 <body class="chapter-page" data-current="ambiente">
-<script>try{var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){if(l.leftCollapsed===true)document.body.classList.add('left-collapsed');if(l.tocCollapsed===true)document.body.classList.add('toc-collapsed');}}catch(e){}</script>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-<div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
-
-<aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
-  <div class="sidebar-head">
-    <a class="brand" href="../index.html" aria-label="Guia Django, página inicial"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span class="brand-text"><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>
-    <button type="button" class="rail-btn" data-collapse-left aria-expanded="true" aria-controls="sidebar" aria-label="Recolher barra de capítulos" title="Recolher capítulos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M20 5v14"/></svg></button>
-  </div>
-  <p class="progress-line nav-label">Progresso: <strong><span data-progress-percent>0%</span> · <span data-progress-label>0 de 8</span></strong></p>
-  <div class="progress-track progress-track-slim" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
-  <nav aria-label="Capítulos"><ol class="nav-list"><li><a class="nav-link" href="../index.html" aria-label="Início" title="Início"><span class="nav-num" aria-hidden="true">⌂</span><span class="nav-label">Início</span></a></li><li><a class="nav-link" href="../capitulos/comecando.html" aria-label="Capítulo 01: Antes de começar" title="Capítulo 01: Antes de começar"><span class="nav-num" aria-hidden="true">01</span><span class="nav-main"><span class="nav-label">Antes de começar</span><small class="nav-status" data-status-for="comecando">Não iniciado</small></span><span class="nav-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link is-current" href="../capitulos/ambiente.html" aria-current="page" aria-label="Capítulo 02: Preparar o computador" title="Capítulo 02: Preparar o computador"><span class="nav-num" aria-hidden="true">02</span><span class="nav-main"><span class="nav-label">Preparar o computador</span><small class="nav-status" data-status-for="ambiente">Não iniciado</small></span><span class="nav-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulos-1-a-3.html" aria-label="Capítulo 03: Primeira página" title="Capítulo 03: Primeira página"><span class="nav-num" aria-hidden="true">03</span><span class="nav-main"><span class="nav-label">Primeira página</span><small class="nav-status" data-status-for="modulos-1-a-3">Não iniciado</small></span><span class="nav-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-1-a-3.html" aria-label="Capítulo 04: Templates e Admin" title="Capítulo 04: Templates e Admin"><span class="nav-num" aria-hidden="true">04</span><span class="nav-main"><span class="nav-label">Templates e Admin</span><small class="nav-status" data-status-for="modulo-4-partes-1-a-3">Não iniciado</small></span><span class="nav-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-4-a-7.html" aria-label="Capítulo 05: Modelos e login" title="Capítulo 05: Modelos e login"><span class="nav-num" aria-hidden="true">05</span><span class="nav-main"><span class="nav-label">Modelos e login</span><small class="nav-status" data-status-for="modulo-4-partes-4-a-7">Não iniciado</small></span><span class="nav-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-8-a-11.html" aria-label="Capítulo 06: Fechar o ciclo" title="Capítulo 06: Fechar o ciclo"><span class="nav-num" aria-hidden="true">06</span><span class="nav-main"><span class="nav-label">Fechar o ciclo</span><small class="nav-status" data-status-for="modulo-4-partes-8-a-11">Não iniciado</small></span><span class="nav-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/avaliacao-e-suap.html" aria-label="Capítulo 07: Avaliação e SUAP" title="Capítulo 07: Avaliação e SUAP"><span class="nav-num" aria-hidden="true">07</span><span class="nav-main"><span class="nav-label">Avaliação e SUAP</span><small class="nav-status" data-status-for="avaliacao-e-suap">Não iniciado</small></span><span class="nav-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/adaptacoes-e-erros.html" aria-label="Capítulo 08: Erros rápidos" title="Capítulo 08: Erros rápidos"><span class="nav-num" aria-hidden="true">08</span><span class="nav-main"><span class="nav-label">Erros rápidos</span><small class="nav-status" data-status-for="adaptacoes-e-erros">Não iniciado</small></span><span class="nav-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li></ol></nav>
-  <div class="sidebar-links"><a href="../certificado.html" aria-label="Certificado simbólico do guia" title="Certificado simbólico do guia"><span class="nav-label">Certificado do guia</span></a><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer" aria-label="Repositório (abre em nova aba)" title="Repositório (abre em nova aba)"><span class="nav-label">Repositório</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer" aria-label="Projeto final (abre em nova aba)" title="Projeto final (abre em nova aba)"><span class="nav-label">Projeto final</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer" aria-label="Código por etapa (abre em nova aba)" title="Código por etapa (abre em nova aba)"><span class="nav-label">Código por etapa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a><a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer" aria-label="Curso oficial (abre em nova aba)" title="Curso oficial (abre em nova aba)"><span class="nav-label">Curso oficial</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a></div>
-  <div class="sidebar-prefs nav-label" aria-label="Preferências de leitura">
-    <button type="button" class="pref-btn" data-pref-texto aria-pressed="false">Texto maior</button>
-    <button type="button" class="pref-btn" data-pref-movimento aria-pressed="false">Reduzir movimento</button>
-  </div>
-  <div class="resize-handle handle-left" data-resize="left" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar barra de capítulos. Use as setas do teclado ou arraste. Duplo clique restaura o padrão." aria-valuemin="220" aria-valuemax="360" aria-valuenow="264" title="Arraste para redimensionar · duplo clique restaura"></div>
-</aside>
-<div class="scrim" data-close-menu hidden></div>
-<div class="page">
-  <header class="topbar">
-    <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span>Guia Django</span></a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="menu-capitulos" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Guia Django, página inicial"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span>Guia Django</span></a>
+  <nav class="top-nav" aria-label="Principal">
+    <a href="../index.html">Início</a>
+    <a href="../index.html#capitulos">Capítulos</a>
+    <a href="../capitulos/adaptacoes-e-erros.html">Erros rápidos</a>
+    <a href="../certificado.html">Certificado</a>
+  </nav>
+  <div class="topbar-actions">
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
       <input id="busca" type="search" placeholder="Buscar termo, comando ou erro…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resultados-busca">
-      <kbd aria-hidden="true">Ctrl K</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
     <div class="palette-wrap">
       <button type="button" class="icon-btn" data-palette-toggle aria-haspopup="true" aria-expanded="false" aria-label="Trocar combinação de cores" title="Cores do tema">🎨</button>
       <div class="palette-panel" data-palette-panel hidden role="group" aria-label="Combinações de cores">
-        <p>Combinação de cores</p>
-        <button type="button" class="palette-option" data-palette-option="azul" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#175cd3 55%,#bcd6ff 55%)" aria-hidden="true"></span>Azul e branco</button>
-        <button type="button" class="palette-option" data-palette-option="verde" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0c4b33 55%,#b8f1cc 55%)" aria-hidden="true"></span>Verde Django</button>
-        <button type="button" class="palette-option" data-palette-option="roxo" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#6d28d9 55%,#ddd6fe 55%)" aria-hidden="true"></span>Roxo lavanda</button>
-        <button type="button" class="palette-option" data-palette-option="laranja" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#ea580c 55%,#fed7aa 55%)" aria-hidden="true"></span>Laranja pôr do sol</button>
-        <button type="button" class="palette-option" data-palette-option="rosa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#be123c 55%,#fecdd3 55%)" aria-hidden="true"></span>Rosa magenta</button>
-        <button type="button" class="palette-option" data-palette-option="turquesa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0f766e 55%,#99f6e4 55%)" aria-hidden="true"></span>Turquesa</button>
-        <button type="button" class="palette-option" data-palette-option="dourado" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#b45309 55%,#fde68a 55%)" aria-hidden="true"></span>Dourado âmbar</button>
-        <button type="button" class="palette-option" data-palette-option="grafite" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#344054 55%,#eaecf0 55%)" aria-hidden="true"></span>Grafite</button>
+        <p>Combinação de cores</p><button type="button" class="palette-option" data-palette-option="azul" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#175cd3 55%,#bcd6ff 55%)" aria-hidden="true"></span>Azul e branco</button><button type="button" class="palette-option" data-palette-option="verde" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0c4b33 55%,#b8f1cc 55%)" aria-hidden="true"></span>Verde Django</button><button type="button" class="palette-option" data-palette-option="roxo" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#6d28d9 55%,#ddd6fe 55%)" aria-hidden="true"></span>Roxo lavanda</button><button type="button" class="palette-option" data-palette-option="laranja" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#ea580c 55%,#fed7aa 55%)" aria-hidden="true"></span>Laranja pôr do sol</button><button type="button" class="palette-option" data-palette-option="rosa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#be123c 55%,#fecdd3 55%)" aria-hidden="true"></span>Rosa magenta</button><button type="button" class="palette-option" data-palette-option="turquesa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0f766e 55%,#99f6e4 55%)" aria-hidden="true"></span>Turquesa</button><button type="button" class="palette-option" data-palette-option="dourado" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#b45309 55%,#fde68a 55%)" aria-hidden="true"></span>Dourado âmbar</button><button type="button" class="palette-option" data-palette-option="grafite" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#344054 55%,#eaecf0 55%)" aria-hidden="true"></span>Grafite</button>
       </div>
     </div>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
-  </header>
-  <p class="storage-warning" data-storage-warning hidden role="status">Este navegador não está salvando progresso, checks e anotações. Você pode estudar normalmente, mas o estado pode sumir ao fechar a página.</p>
-  <main id="conteudo" class="main" tabindex="-1">
+  </div>
+</header>
+<p class="storage-warning" data-storage-warning hidden role="status">Este navegador não está salvando progresso, checks e anotações. Você pode estudar normalmente, mas o estado pode sumir ao fechar a página.</p>
+<div class="layout">
+
+<aside class="chapter-menu" id="menu-capitulos" aria-label="Capítulos do curso">
+  <p class="menu-progress"><strong><span data-progress-label>0 de 8</span></strong> concluídos · <span data-progress-percent>0%</span></p>
+  <div class="progress-track" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
+  <nav aria-label="Capítulos"><ol class="menu-list"><li><a class="menu-link" href="../capitulos/comecando.html"><span class="menu-num" aria-hidden="true">01</span><span class="menu-main">Antes de começar<small data-status-for="comecando">Não iniciado</small></span><span class="menu-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link is-current" href="../capitulos/ambiente.html" aria-current="page"><span class="menu-num" aria-hidden="true">02</span><span class="menu-main">Preparar o computador<small data-status-for="ambiente">Não iniciado</small></span><span class="menu-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/modulos-1-a-3.html"><span class="menu-num" aria-hidden="true">03</span><span class="menu-main">Primeira página<small data-status-for="modulos-1-a-3">Não iniciado</small></span><span class="menu-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/modulo-4-partes-1-a-3.html"><span class="menu-num" aria-hidden="true">04</span><span class="menu-main">Templates e Admin<small data-status-for="modulo-4-partes-1-a-3">Não iniciado</small></span><span class="menu-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/modulo-4-partes-4-a-7.html"><span class="menu-num" aria-hidden="true">05</span><span class="menu-main">Modelos e login<small data-status-for="modulo-4-partes-4-a-7">Não iniciado</small></span><span class="menu-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/modulo-4-partes-8-a-11.html"><span class="menu-num" aria-hidden="true">06</span><span class="menu-main">Fechar o ciclo<small data-status-for="modulo-4-partes-8-a-11">Não iniciado</small></span><span class="menu-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/avaliacao-e-suap.html"><span class="menu-num" aria-hidden="true">07</span><span class="menu-main">Avaliação e SUAP<small data-status-for="avaliacao-e-suap">Não iniciado</small></span><span class="menu-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/adaptacoes-e-erros.html"><span class="menu-num" aria-hidden="true">08</span><span class="menu-main">Erros rápidos<small data-status-for="adaptacoes-e-erros">Não iniciado</small></span><span class="menu-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li></ol></nav>
+</aside>
+<main id="conteudo" class="main" tabindex="-1">
 
 <article class="chapter">
   <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Capítulo 02: Preparar o computador</span></nav>
   <header class="chapter-head">
     <p class="eyebrow">Preparação · Capítulo 02 de 8 · <span data-chapter-status="ambiente">Não iniciado</span></p>
     <h1>Preparar o computador</h1>
-    <p class="chapter-summary">Python, VS Code, .venv, dependências, Git, SQLite e o caminho opcional com PostgreSQL — sem instalar as versões antigas do material.</p>
-    <p class="chapter-meta">Objetivo: Deixar Windows, VS Code e .venv prontos · ≈ 16 min de leitura, prática à parte · <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">curso oficial<span class="sr-only"> (abre em nova aba)</span></a> · <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">erros rápidos</a></p>
+    <p class="lead">Python, VS Code, .venv, dependências, Git, SQLite e o caminho opcional com PostgreSQL — sem instalar as versões antigas do material.</p>
+    <p class="meta">Objetivo: Deixar Windows, VS Code e .venv prontos · ≈ 16 min de leitura, prática à parte · <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">curso oficial<span class="sr-only"> (abre em nova aba)</span></a> · <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">erros rápidos</a></p>
   </header>
-
   <div class="steps-bar" data-steps-bar>
     <p class="steps-indicator" data-steps-indicator aria-live="polite">Passo 1 de 1</p>
-    <div class="steps-actions">
-      <button type="button" class="btn btn-ghost btn-small" data-steps-toggle aria-pressed="true">Ver capítulo inteiro</button>
-    </div>
+    <button type="button" class="btn btn-ghost btn-small" data-steps-toggle aria-pressed="true">Ver capítulo inteiro</button>
   </div>
-
-  <div class="lesson-surface">
-    <div class="prose" data-steps-content>
+  <div class="prose" data-steps-content>
 <h2 id="4-ambiente-no-windows-11-com-vs-code"><a class="anchor" href="#4-ambiente-no-windows-11-com-vs-code" tabindex="-1" aria-label="Link direto para 4. Ambiente no Windows 11 com VS Code">#</a>4. Ambiente no Windows 11 com VS Code</h2>
 <p>No curso, o PyCharm cria o ambiente virtual, escolhe o interpretador e abre o terminal sozinho. O VS Code não faz nada disso por conta própria, então você faz os passos abaixo uma única vez. Cada passo mostra o que fazer, o comando e o que deve acontecer.</p>
 <h3 id="41-instalar-as-ferramentas"><a class="anchor" href="#41-instalar-as-ferramentas" tabindex="-1" aria-label="Link direto para 4.1 Instalar as ferramentas">#</a>4.1 Instalar as ferramentas</h3>
 
-      <figure class="video-card">
+      <figure class="video">
         <figcaption><strong>Vídeo de revisão · Instalar os programas</strong><span>Assista ao lado do VS Code, pausando para fazer junto. Legenda/transcrição: pendente.</span></figcaption>
         <video controls preload="metadata" playsinline src="../videos/cap2a-instalar-programas.mp4"></video>
       </figure>
@@ -107,7 +88,7 @@ winget install Git.Git</code></pre></figure>
 <aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p>o nome da pasta aparece no topo do Explorer, à esquerda.</p></aside>
 <h3 id="44-criar-o-ambiente-virtual-venv"><a class="anchor" href="#44-criar-o-ambiente-virtual-venv" tabindex="-1" aria-label="Link direto para 4.4 Criar o ambiente virtual (.venv)">#</a>4.4 Criar o ambiente virtual (.venv)</h3>
 
-      <figure class="video-card">
+      <figure class="video">
         <figcaption><strong>Vídeo de revisão · A mochila (.venv) e a conferência</strong><span>Assista ao lado do VS Code, pausando para fazer junto. Legenda/transcrição: pendente.</span></figcaption>
         <video controls preload="metadata" playsinline src="../videos/cap2b-mochila-conferir.mp4"></video>
       </figure>
@@ -158,7 +139,7 @@ pip install &quot;Django==5.2.*&quot; &quot;psycopg[binary]&quot; pillow</code><
 <p>Guarde esta frase: comando do Django é sempre <code>python manage.py &lt;comando&gt;</code>, de dentro da pasta do <code>manage.py</code>, com o <code>(.venv)</code> ativo. Metade dos erros do curso é essa frase quebrada.</p>
 <h3 id="48-git-sem-enviar-o-ambiente-virtual"><a class="anchor" href="#48-git-sem-enviar-o-ambiente-virtual" tabindex="-1" aria-label="Link direto para 4.8 Git sem enviar o ambiente virtual">#</a>4.8 Git sem enviar o ambiente virtual</h3>
 
-      <figure class="video-card">
+      <figure class="video">
         <figcaption><strong>Vídeo de revisão · Git sem enviar a .venv (complementar)</strong><span>Assista ao lado do VS Code, pausando para fazer junto. Legenda/transcrição: pendente.</span></figcaption>
         <video controls preload="metadata" playsinline src="../videos/git-complementar.mp4"></video>
       </figure>
@@ -233,20 +214,18 @@ python manage.py runserver</code></pre></figure>
 <li>Você sabe em qual pasta está: a do curso, onde você digita, ou a do repositório de referência, só para conferir.</li>
 </ol>
 <p>O que <strong>não</strong> conferir ainda: o <code>runserver</code> e a página do foguete são do módulo 1. Ambiente pronto é isto aqui.</p>
+  </div>
+  <nav class="steps-nav" data-steps-nav aria-label="Navegação por passos">
+    <button type="button" class="btn btn-ghost" data-step-prev>← Anterior</button>
+    <div class="steps-check">
+      <span>Terminou este passo?</span>
+      <button type="button" class="btn btn-primary" data-step-ok>Deu certo</button>
+      <button type="button" class="btn btn-ghost" data-step-error>Deu erro</button>
     </div>
-
-    <nav class="steps-nav" data-steps-nav aria-label="Navegação por passos">
-      <button type="button" class="btn btn-ghost" data-step-prev>← Anterior</button>
-      <div class="steps-check">
-        <span>Terminou este passo?</span>
-        <button type="button" class="btn btn-primary" data-step-ok>Deu certo</button>
-        <button type="button" class="btn btn-ghost" data-step-error>Deu erro</button>
-      </div>
-      <button type="button" class="btn btn-ghost" data-step-next>Próximo →</button>
-    </nav>
-
-    
-      <section class="mission-card" id="missao-pratica" aria-labelledby="missao-ambiente">
+    <button type="button" class="btn btn-ghost" data-step-next>Próximo →</button>
+  </nav>
+  
+      <section class="mission" id="missao-pratica" aria-labelledby="missao-ambiente">
         <div class="mission-head">
           <div>
             <p class="eyebrow">Missão prática · faça no VS Code</p>
@@ -274,10 +253,10 @@ python -m django --version</code></pre></figure>
           <p>Comparação é visual e sua: confira com o código da etapa/projeto final. O guia não executa nem corrige seu Django.</p>
         </div>
         
-      <section class="lab-card" data-lab="command" aria-labelledby="lab-ambiente">
+      <section class="lab" data-lab="command" aria-labelledby="lab-ambiente">
         <div class="lab-head">
-          <div><p class="eyebrow">Laboratório rápido · simulação</p><h3 id="lab-ambiente">Qual comando prova o ambiente?</h3><p>Escolha o comando e veja o que ele deveria mostrar no terminal do VS Code.</p></div>
-          <span class="lab-badge">Não roda Django</span>
+          <div><p class="eyebrow">Laboratório rápido · simulação, não roda Django</p><h3 id="lab-ambiente">Qual comando prova o ambiente?</h3><p>Escolha o comando e veja o que ele deveria mostrar no terminal do VS Code.</p></div>
+          
         </div>
         <div class="lab-grid">
           <div class="lab-controls">
@@ -323,72 +302,73 @@ Me explique a causa provável e o próximo passo, sem refazer o projeto inteiro.
         </div>
         <p class="mission-status" id="missao-status-ambiente" data-mission-status="ambiente" aria-live="polite">Para concluir o capítulo: checks essenciais + “Funcionou”. Ler e navegar continua livre.</p>
       </section>
-    
-      <section class="minigames-card" id="revisao-jogando" aria-labelledby="revisao-ambiente">
+  
+      <section class="minigames" id="revisao-jogando" aria-labelledby="revisao-ambiente">
         <div class="minigames-head">
           <div><p class="eyebrow">Revisão depois da missão · opcional</p><h2 id="revisao-ambiente">Grava jogando</h2>
           <p>Jogos curtos de revisão deste capítulo. Não travam a leitura nem a conclusão; o XP é só um marcador seu, neste navegador.</p></div>
           <span class="xp-chip" data-xp-total>0 XP</span>
         </div>
         
-        <article class="game-card" data-game="ambiente:flashcards-ambiente" data-game-type="flashcards" data-game-xp="10">
+        <article class="game" data-game="ambiente:flashcards-ambiente" data-game-type="flashcards" data-game-xp="10">
           <div class="game-head"><h3>Flashcards: ambiente sem briga</h3><span class="game-xp" data-game-xp-label>+10 XP</span></div>
           <ul class="flashcards"><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">Para que serve a .venv?</span><span class="flashcard-back" hidden>É a mochila do projeto: guarda as bibliotecas dele separadas do resto do computador.</span><span class="flashcard-hint">Toque para virar</span></button></li><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">Como sei que a .venv está ativa?</span><span class="flashcard-back" hidden>O terminal mostra (.venv) no começo da linha.</span><span class="flashcard-hint">Toque para virar</span></button></li><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">O instalador pediu senha de administrador e você não tem. E agora?</span><span class="flashcard-back" hidden>Para, não contorna, segue em SQLite e chama o TI/GSOF mostrando a página.</span><span class="flashcard-hint">Toque para virar</span></button></li><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">A .venv vai para o Git?</span><span class="flashcard-back" hidden>Não. Ela fica no .gitignore; o que viaja é o requirements.txt.</span><span class="flashcard-hint">Toque para virar</span></button></li></ul><p class="game-note">Vire todos os cartões para fechar o jogo.</p>
           
           <p class="game-status" data-game-status aria-live="polite"></p>
         </article>
-        <article class="game-card" data-game="ambiente:ordenar-ritual" data-game-type="ordenar" data-game-xp="10">
+        <article class="game" data-game="ambiente:ordenar-ritual" data-game-type="ordenar" data-game-xp="10">
           <div class="game-head"><h3>Ordene o ritual de início de sessão</h3><span class="game-xp" data-game-xp-label>+10 XP</span></div>
           <p class="game-note">A ordem que evita metade dos erros de ambiente.</p><ol class="order-list" data-order-list><li data-order-item="3"><span class="order-text">Rodar python manage.py runserver</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: Rodar python manage.py runserver">↑</button><button type="button" data-order-down aria-label="Descer: Rodar python manage.py runserver">↓</button></span></li><li data-order-item="2"><span class="order-text">Conferir (.venv) e o interpretador selecionado</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: Conferir (.venv) e o interpretador selecionado">↑</button><button type="button" data-order-down aria-label="Descer: Conferir (.venv) e o interpretador selecionado">↓</button></span></li><li data-order-item="1"><span class="order-text">Ativar a .venv no terminal</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: Ativar a .venv no terminal">↑</button><button type="button" data-order-down aria-label="Descer: Ativar a .venv no terminal">↓</button></span></li><li data-order-item="0"><span class="order-text">Abrir a pasta do projeto no VS Code</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: Abrir a pasta do projeto no VS Code">↑</button><button type="button" data-order-down aria-label="Descer: Abrir a pasta do projeto no VS Code">↓</button></span></li></ol><button type="button" class="btn btn-ghost btn-small" data-order-check>Conferir ordem</button>
           
           <p class="game-status" data-game-status aria-live="polite"></p>
         </article>
-        <article class="game-card" data-game="ambiente:caca-erro-ambiente" data-game-type="caca-erro" data-game-xp="10">
+        <article class="game" data-game="ambiente:caca-erro-ambiente" data-game-type="caca-erro" data-game-xp="10">
           <div class="game-head"><h3>Caça-erro: qual linha quebra?</h3><span class="game-xp" data-game-xp-label>+10 XP</span></div>
           <p class="game-note">Toque na linha que está errada.</p><ol class="code-lines" data-error-lines data-correct-line="1"><li><button type="button" class="code-line" data-error-line="0"><code>PS C:\curso-django&gt; .venv\Scripts\Activate.ps1</code></button></li><li><button type="button" class="code-line" data-error-line="1"><code>(.venv) PS C:\curso-django&gt; pip install django==3.2.7</code></button></li><li><button type="button" class="code-line" data-error-line="2"><code>(.venv) PS C:\curso-django&gt; python -m django --version</code></button></li><li><button type="button" class="code-line" data-error-line="3"><code>(.venv) PS C:\curso-django&gt; python manage.py runserver</code></button></li></ol>
           <p class="game-feedback" data-feedback-certo hidden>Achou: Django 3.2.7 é a versão antiga do material. Aqui é Django 5.2, pelo requirements.txt.</p><p class="game-feedback" data-feedback-errado hidden>Essa linha está ok. Procure a versão que o guia manda não instalar.</p>
           <p class="game-status" data-game-status aria-live="polite"></p>
         </article>
-        <article class="game-card" data-game="ambiente:quiz-ambiente" data-game-type="quiz" data-game-xp="5">
+        <article class="game" data-game="ambiente:quiz-ambiente" data-game-type="quiz" data-game-xp="5">
           <div class="game-head"><h3>Quiz rápido</h3><span class="game-xp" data-game-xp-label>+5 XP</span></div>
           <p class="quiz-question">Deu ModuleNotFoundError: No module named &#x27;django&#x27;. Primeira conferência?</p><ul class="quiz-options"><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">Reinstalar o Windows</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="1">Ver se o terminal mostra (.venv) e instalar pelo requirements.txt</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">Apagar a pasta do projeto</button></li></ul>
           <p class="game-feedback" data-feedback-certo hidden>Isso. Quase sempre é terminal fora da .venv ou dependência não instalada nela.</p><p class="game-feedback" data-feedback-errado hidden>Antes de tudo: confira o (.venv) no terminal. Pacote instalado fora da mochila não aparece dentro dela.</p>
           <p class="game-status" data-game-status aria-live="polite"></p>
         </article>
-        <article class="game-card" data-game="ambiente:checkpoint-luis" data-game-type="quiz" data-game-xp="5">
+        <article class="game" data-game="ambiente:checkpoint-luis" data-game-type="quiz" data-game-xp="5">
           <div class="game-head"><h3>Checkpoint rápido (do Luis)</h3><span class="game-xp" data-game-xp-label>+5 XP</span></div>
           <p class="quiz-question">Sem (.venv) no terminal, você…</p><ul class="quiz-options"><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">Roda o comando mesmo assim</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="1">Não roda comando nenhum do projeto: ativa a .venv antes</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">Apaga o projeto</button></li></ul>
           <p class="game-feedback" data-feedback-certo hidden>Sem (.venv) ativo, nenhum comando do projeto. O comando iria para o lugar errado.</p><p class="game-feedback" data-feedback-errado hidden>Sem a mochila ativa, o Python do projeto não é o que responde.</p>
           <p class="game-status" data-game-status aria-live="polite"></p>
         </article>
       </section>
-    <section class="notes-card" aria-labelledby="anotacoes-ambiente">
-      <div class="notes-head">
-        <h2 id="anotacoes-ambiente">Anotações deste capítulo</h2>
-        <span data-notes-status>Salva automaticamente neste navegador</span>
-      </div>
-      <label class="sr-only" for="notas-ambiente">Anotações do capítulo 02</label>
-      <textarea id="notas-ambiente" data-notes-for="ambiente" rows="4" placeholder="Ex.: erro que apareceu, comando que funcionou, dúvida para revisar depois…"></textarea>
-      <div class="notes-actions">
-        <p>Fica só neste aparelho e neste navegador.</p>
-        <button type="button" class="btn btn-ghost btn-small" data-notes-clear="ambiente">Limpar anotações</button>
-      </div>
-    </section>
-    <section class="done-card" aria-label="Concluir capítulo">
-      <div><h2>Terminou este capítulo?</h2><p>Concluir exige missão prática com checks + “Funcionou”. Você pode ler os próximos sem concluir este.</p></div>
-      <button type="button" class="done-btn" data-done-toggle="ambiente" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
-    </section>
-    <nav class="pager" aria-label="Capítulo anterior e próximo"><a href="comecando.html">← Capítulo 01: Antes de começar</a><a href="modulos-1-a-3.html">Capítulo 03: Primeira página e a base do sistema →</a></nav>
-  </div>
+  <section class="notes" aria-labelledby="anotacoes-ambiente">
+    <h2 id="anotacoes-ambiente">Anotações</h2>
+    <label class="sr-only" for="notas-ambiente">Anotações do capítulo 02</label>
+    <textarea id="notas-ambiente" data-notes-for="ambiente" rows="4" placeholder="Erro que apareceu, comando que funcionou, dúvida para revisar…"></textarea>
+    <p class="notes-foot"><span data-notes-status>Salva automaticamente neste navegador</span>
+    <button type="button" class="btn btn-ghost btn-small" data-notes-clear="ambiente">Limpar anotações</button></p>
+  </section>
+  <section class="done" aria-label="Concluir capítulo">
+    <div><h2>Terminou este capítulo?</h2><p>Concluir exige missão prática com checks + “Funcionou”. Você pode ler os próximos sem concluir este.</p></div>
+    <button type="button" class="done-btn" data-done-toggle="ambiente" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
+  </section>
+  <nav class="pager" aria-label="Capítulo anterior e próximo"><a class="pager-link" href="comecando.html"><small>← Anterior · Capítulo 01</small><strong>Antes de começar</strong></a><a class="pager-link pager-next" href="modulos-1-a-3.html"><small>Próximo · Capítulo 03 →</small><strong>Primeira página e a base do sistema</strong></a></nav>
 </article>
-  </main>
-  <footer class="footer">
-    <p><strong>Guia de estudo independente.</strong> Não é material oficial do IF Goiano nem da Câmara Municipal de Goiânia e não substitui o curso.</p>
-    <p><a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial no IF Goiano<span class="sr-only"> (abre em nova aba)</span></a> · <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório de referência<span class="sr-only"> (abre em nova aba)</span></a> · Material original sob licença MIT. Conteúdo, vídeos de revisão e minigames com colaboração de Luis Renato.</p>
-  </footer>
+</main>
 </div>
-<button type="button" class="to-top" data-to-top aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-<script src="../assets/search-index.js?v=e80e77a8ac73"></script>
-<script src="../assets/app.js?v=e80e77a8ac73"></script>
+<div class="scrim" data-close-menu hidden></div>
+<footer class="footer">
+  <p>Guia de estudo independente. Não é material oficial do IF Goiano nem da Câmara Municipal de Goiânia e não substitui o curso. Conteúdo, vídeos de revisão e minigames com colaboração de Luis Renato.</p>
+  <p class="footer-links">
+    <a href="../index.html">Início</a>
+    <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial<span class="sr-only"> (abre em nova aba)</span></a>
+    <a href="../certificado.html">Certificado do guia</a>
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório<span class="sr-only"> (abre em nova aba)</span></a>
+    <button type="button" class="footer-btn" data-pref-texto aria-pressed="false">Texto maior</button>
+    <button type="button" class="footer-btn" data-pref-movimento aria-pressed="false">Reduzir movimento</button>
+  </p>
+</footer>
+<script src="../assets/search-index.js?v=327e3e0a2360"></script>
+<script src="../assets/app.js?v=327e3e0a2360"></script>
 </body>
 </html>

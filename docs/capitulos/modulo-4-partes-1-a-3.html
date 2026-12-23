@@ -6,81 +6,62 @@
 <title>Templates melhores e Admin · Guia Django</title>
 <meta name="description" content="Herança e partials sem repetir cabeçalho, dados aparecendo na tela, página de detalhe e um Admin configurado para trabalhar de verdade.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 45 45'%3E%3Crect x='1' y='1' width='43' height='43' rx='9' fill='%230b2e5c'/%3E%3Cg fill='%23bcd6ff'%3E%3Crect x='7' y='7' width='9.5' height='9.5' rx='2'/%3E%3Crect x='18' y='7' width='9.5' height='9.5' rx='2'/%3E%3Crect x='7' y='18' width='9.5' height='9.5' rx='2'/%3E%3Crect x='29' y='18' width='9.5' height='9.5' rx='2'/%3E%3Crect x='7' y='29' width='9.5' height='9.5' rx='2'/%3E%3Crect x='18' y='29' width='9.5' height='9.5' rx='2'/%3E%3Crect x='29' y='29' width='9.5' height='9.5' rx='2'/%3E%3C/g%3E%3Ccircle cx='33.8' cy='11.8' r='4.8' fill='%23fdb022'/%3E%3C/svg%3E">
-<script>try{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){var lw=Math.min(360,Math.max(220,Number(l.leftW)||264));var tw=Math.min(340,Math.max(180,Number(l.tocW)||240));document.documentElement.style.setProperty('--sidebar-w',lw+'px');document.documentElement.style.setProperty('--toc-w',tw+'px');}var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';var pals=['azul','verde','roxo','laranja','rosa','turquesa','dourado','grafite'];if(pals.indexOf(pr.paleta)>=0)document.documentElement.dataset.paleta=pr.paleta;}}catch(e){}</script>
-<link rel="stylesheet" href="../assets/style.css?v=e80e77a8ac73">
+<script>try{var t=localStorage.getItem('guia-django-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';var pr=JSON.parse(localStorage.getItem('guia-django-preferencias-v4')||'null');if(pr&&typeof pr==='object'){if(pr.textoGrande===true)document.documentElement.dataset.texto='grande';if(pr.reduzirMovimento===true)document.documentElement.dataset.movimento='reduzido';var pals=['azul','verde','roxo','laranja','rosa','turquesa','dourado','grafite'];if(pals.indexOf(pr.paleta)>=0)document.documentElement.dataset.paleta=pr.paleta;}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css?v=327e3e0a2360">
 </head>
 <body class="chapter-page" data-current="modulo-4-partes-1-a-3">
-<script>try{var l=JSON.parse(localStorage.getItem('guia-django-layout-v2')||'null');if(l&&typeof l==='object'){if(l.leftCollapsed===true)document.body.classList.add('left-collapsed');if(l.tocCollapsed===true)document.body.classList.add('toc-collapsed');}}catch(e){}</script>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-<div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
-
-<aside class="sidebar" id="sidebar" aria-label="Capítulos do guia">
-  <div class="sidebar-head">
-    <a class="brand" href="../index.html" aria-label="Guia Django, página inicial"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span class="brand-text"><strong>Guia Django</strong><small>IF Goiano · VS Code</small></span></a>
-    <button type="button" class="rail-btn" data-collapse-left aria-expanded="true" aria-controls="sidebar" aria-label="Recolher barra de capítulos" title="Recolher capítulos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M20 5v14"/></svg></button>
-  </div>
-  <p class="progress-line nav-label">Progresso: <strong><span data-progress-percent>0%</span> · <span data-progress-label>0 de 8</span></strong></p>
-  <div class="progress-track progress-track-slim" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
-  <nav aria-label="Capítulos"><ol class="nav-list"><li><a class="nav-link" href="../index.html" aria-label="Início" title="Início"><span class="nav-num" aria-hidden="true">⌂</span><span class="nav-label">Início</span></a></li><li><a class="nav-link" href="../capitulos/comecando.html" aria-label="Capítulo 01: Antes de começar" title="Capítulo 01: Antes de começar"><span class="nav-num" aria-hidden="true">01</span><span class="nav-main"><span class="nav-label">Antes de começar</span><small class="nav-status" data-status-for="comecando">Não iniciado</small></span><span class="nav-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/ambiente.html" aria-label="Capítulo 02: Preparar o computador" title="Capítulo 02: Preparar o computador"><span class="nav-num" aria-hidden="true">02</span><span class="nav-main"><span class="nav-label">Preparar o computador</span><small class="nav-status" data-status-for="ambiente">Não iniciado</small></span><span class="nav-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulos-1-a-3.html" aria-label="Capítulo 03: Primeira página" title="Capítulo 03: Primeira página"><span class="nav-num" aria-hidden="true">03</span><span class="nav-main"><span class="nav-label">Primeira página</span><small class="nav-status" data-status-for="modulos-1-a-3">Não iniciado</small></span><span class="nav-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link is-current" href="../capitulos/modulo-4-partes-1-a-3.html" aria-current="page" aria-label="Capítulo 04: Templates e Admin" title="Capítulo 04: Templates e Admin"><span class="nav-num" aria-hidden="true">04</span><span class="nav-main"><span class="nav-label">Templates e Admin</span><small class="nav-status" data-status-for="modulo-4-partes-1-a-3">Não iniciado</small></span><span class="nav-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-4-a-7.html" aria-label="Capítulo 05: Modelos e login" title="Capítulo 05: Modelos e login"><span class="nav-num" aria-hidden="true">05</span><span class="nav-main"><span class="nav-label">Modelos e login</span><small class="nav-status" data-status-for="modulo-4-partes-4-a-7">Não iniciado</small></span><span class="nav-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/modulo-4-partes-8-a-11.html" aria-label="Capítulo 06: Fechar o ciclo" title="Capítulo 06: Fechar o ciclo"><span class="nav-num" aria-hidden="true">06</span><span class="nav-main"><span class="nav-label">Fechar o ciclo</span><small class="nav-status" data-status-for="modulo-4-partes-8-a-11">Não iniciado</small></span><span class="nav-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/avaliacao-e-suap.html" aria-label="Capítulo 07: Avaliação e SUAP" title="Capítulo 07: Avaliação e SUAP"><span class="nav-num" aria-hidden="true">07</span><span class="nav-main"><span class="nav-label">Avaliação e SUAP</span><small class="nav-status" data-status-for="avaliacao-e-suap">Não iniciado</small></span><span class="nav-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="nav-link" href="../capitulos/adaptacoes-e-erros.html" aria-label="Capítulo 08: Erros rápidos" title="Capítulo 08: Erros rápidos"><span class="nav-num" aria-hidden="true">08</span><span class="nav-main"><span class="nav-label">Erros rápidos</span><small class="nav-status" data-status-for="adaptacoes-e-erros">Não iniciado</small></span><span class="nav-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li></ol></nav>
-  <div class="sidebar-links"><a href="../certificado.html" aria-label="Certificado simbólico do guia" title="Certificado simbólico do guia"><span class="nav-label">Certificado do guia</span></a><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer" aria-label="Repositório (abre em nova aba)" title="Repositório (abre em nova aba)"><span class="nav-label">Repositório</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/projeto-final" target="_blank" rel="noopener noreferrer" aria-label="Projeto final (abre em nova aba)" title="Projeto final (abre em nova aba)"><span class="nav-label">Projeto final</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a><a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados/tree/main/etapas" target="_blank" rel="noopener noreferrer" aria-label="Código por etapa (abre em nova aba)" title="Código por etapa (abre em nova aba)"><span class="nav-label">Código por etapa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a><a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer" aria-label="Curso oficial (abre em nova aba)" title="Curso oficial (abre em nova aba)"><span class="nav-label">Curso oficial</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M19 14v5H5V5h5"/></svg></a></div>
-  <div class="sidebar-prefs nav-label" aria-label="Preferências de leitura">
-    <button type="button" class="pref-btn" data-pref-texto aria-pressed="false">Texto maior</button>
-    <button type="button" class="pref-btn" data-pref-movimento aria-pressed="false">Reduzir movimento</button>
-  </div>
-  <div class="resize-handle handle-left" data-resize="left" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Redimensionar barra de capítulos. Use as setas do teclado ou arraste. Duplo clique restaura o padrão." aria-valuemin="220" aria-valuemax="360" aria-valuenow="264" title="Arraste para redimensionar · duplo clique restaura"></div>
-</aside>
-<div class="scrim" data-close-menu hidden></div>
-<div class="page">
-  <header class="topbar">
-    <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="top-brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span>Guia Django</span></a>
+<header class="topbar">
+  <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Abrir capítulos" aria-controls="menu-capitulos" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="../index.html" aria-label="Guia Django, página inicial"><svg class="logo-mark" viewBox="0 0 45 45" aria-hidden="true"><rect class="logo-bg" x="1" y="1" width="43" height="43" rx="9"/><rect class="logo-mod" x="7" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="7" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="18" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="7" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="18" y="29" width="9.5" height="9.5" rx="2"/><rect class="logo-mod" x="29" y="29" width="9.5" height="9.5" rx="2"/><circle class="logo-ponto" cx="33.8" cy="11.8" r="4.8"/></svg><span>Guia Django</span></a>
+  <nav class="top-nav" aria-label="Principal">
+    <a href="../index.html">Início</a>
+    <a href="../index.html#capitulos">Capítulos</a>
+    <a href="../capitulos/adaptacoes-e-erros.html">Erros rápidos</a>
+    <a href="../certificado.html">Certificado</a>
+  </nav>
+  <div class="topbar-actions">
     <div class="search" role="search">
       <label class="sr-only" for="busca">Buscar no guia</label>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
       <input id="busca" type="search" placeholder="Buscar termo, comando ou erro…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="resultados-busca">
-      <kbd aria-hidden="true">Ctrl K</kbd>
       <div class="search-results" id="resultados-busca" role="listbox" aria-label="Resultados da busca" hidden></div>
     </div>
     <div class="palette-wrap">
       <button type="button" class="icon-btn" data-palette-toggle aria-haspopup="true" aria-expanded="false" aria-label="Trocar combinação de cores" title="Cores do tema">🎨</button>
       <div class="palette-panel" data-palette-panel hidden role="group" aria-label="Combinações de cores">
-        <p>Combinação de cores</p>
-        <button type="button" class="palette-option" data-palette-option="azul" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#175cd3 55%,#bcd6ff 55%)" aria-hidden="true"></span>Azul e branco</button>
-        <button type="button" class="palette-option" data-palette-option="verde" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0c4b33 55%,#b8f1cc 55%)" aria-hidden="true"></span>Verde Django</button>
-        <button type="button" class="palette-option" data-palette-option="roxo" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#6d28d9 55%,#ddd6fe 55%)" aria-hidden="true"></span>Roxo lavanda</button>
-        <button type="button" class="palette-option" data-palette-option="laranja" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#ea580c 55%,#fed7aa 55%)" aria-hidden="true"></span>Laranja pôr do sol</button>
-        <button type="button" class="palette-option" data-palette-option="rosa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#be123c 55%,#fecdd3 55%)" aria-hidden="true"></span>Rosa magenta</button>
-        <button type="button" class="palette-option" data-palette-option="turquesa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0f766e 55%,#99f6e4 55%)" aria-hidden="true"></span>Turquesa</button>
-        <button type="button" class="palette-option" data-palette-option="dourado" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#b45309 55%,#fde68a 55%)" aria-hidden="true"></span>Dourado âmbar</button>
-        <button type="button" class="palette-option" data-palette-option="grafite" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#344054 55%,#eaecf0 55%)" aria-hidden="true"></span>Grafite</button>
+        <p>Combinação de cores</p><button type="button" class="palette-option" data-palette-option="azul" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#175cd3 55%,#bcd6ff 55%)" aria-hidden="true"></span>Azul e branco</button><button type="button" class="palette-option" data-palette-option="verde" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0c4b33 55%,#b8f1cc 55%)" aria-hidden="true"></span>Verde Django</button><button type="button" class="palette-option" data-palette-option="roxo" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#6d28d9 55%,#ddd6fe 55%)" aria-hidden="true"></span>Roxo lavanda</button><button type="button" class="palette-option" data-palette-option="laranja" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#ea580c 55%,#fed7aa 55%)" aria-hidden="true"></span>Laranja pôr do sol</button><button type="button" class="palette-option" data-palette-option="rosa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#be123c 55%,#fecdd3 55%)" aria-hidden="true"></span>Rosa magenta</button><button type="button" class="palette-option" data-palette-option="turquesa" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#0f766e 55%,#99f6e4 55%)" aria-hidden="true"></span>Turquesa</button><button type="button" class="palette-option" data-palette-option="dourado" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#b45309 55%,#fde68a 55%)" aria-hidden="true"></span>Dourado âmbar</button><button type="button" class="palette-option" data-palette-option="grafite" aria-pressed="false"><span class="palette-swatch" style="background:linear-gradient(135deg,#344054 55%,#eaecf0 55%)" aria-hidden="true"></span>Grafite</button>
       </div>
     </div>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
-  </header>
-  <p class="storage-warning" data-storage-warning hidden role="status">Este navegador não está salvando progresso, checks e anotações. Você pode estudar normalmente, mas o estado pode sumir ao fechar a página.</p>
-  <main id="conteudo" class="main" tabindex="-1">
+  </div>
+</header>
+<p class="storage-warning" data-storage-warning hidden role="status">Este navegador não está salvando progresso, checks e anotações. Você pode estudar normalmente, mas o estado pode sumir ao fechar a página.</p>
+<div class="layout">
+
+<aside class="chapter-menu" id="menu-capitulos" aria-label="Capítulos do curso">
+  <p class="menu-progress"><strong><span data-progress-label>0 de 8</span></strong> concluídos · <span data-progress-percent>0%</span></p>
+  <div class="progress-track" role="progressbar" aria-label="Capítulos concluídos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" data-progress-bar><span></span></div>
+  <nav aria-label="Capítulos"><ol class="menu-list"><li><a class="menu-link" href="../capitulos/comecando.html"><span class="menu-num" aria-hidden="true">01</span><span class="menu-main">Antes de começar<small data-status-for="comecando">Não iniciado</small></span><span class="menu-check" data-check-for="comecando" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/ambiente.html"><span class="menu-num" aria-hidden="true">02</span><span class="menu-main">Preparar o computador<small data-status-for="ambiente">Não iniciado</small></span><span class="menu-check" data-check-for="ambiente" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/modulos-1-a-3.html"><span class="menu-num" aria-hidden="true">03</span><span class="menu-main">Primeira página<small data-status-for="modulos-1-a-3">Não iniciado</small></span><span class="menu-check" data-check-for="modulos-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link is-current" href="../capitulos/modulo-4-partes-1-a-3.html" aria-current="page"><span class="menu-num" aria-hidden="true">04</span><span class="menu-main">Templates e Admin<small data-status-for="modulo-4-partes-1-a-3">Não iniciado</small></span><span class="menu-check" data-check-for="modulo-4-partes-1-a-3" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/modulo-4-partes-4-a-7.html"><span class="menu-num" aria-hidden="true">05</span><span class="menu-main">Modelos e login<small data-status-for="modulo-4-partes-4-a-7">Não iniciado</small></span><span class="menu-check" data-check-for="modulo-4-partes-4-a-7" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/modulo-4-partes-8-a-11.html"><span class="menu-num" aria-hidden="true">06</span><span class="menu-main">Fechar o ciclo<small data-status-for="modulo-4-partes-8-a-11">Não iniciado</small></span><span class="menu-check" data-check-for="modulo-4-partes-8-a-11" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/avaliacao-e-suap.html"><span class="menu-num" aria-hidden="true">07</span><span class="menu-main">Avaliação e SUAP<small data-status-for="avaliacao-e-suap">Não iniciado</small></span><span class="menu-check" data-check-for="avaliacao-e-suap" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li><li><a class="menu-link" href="../capitulos/adaptacoes-e-erros.html"><span class="menu-num" aria-hidden="true">08</span><span class="menu-main">Erros rápidos<small data-status-for="adaptacoes-e-erros">Não iniciado</small></span><span class="menu-check" data-check-for="adaptacoes-e-erros" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></a></li></ol></nav>
+</aside>
+<main id="conteudo" class="main" tabindex="-1">
 
 <article class="chapter">
   <nav class="breadcrumb" aria-label="Você está aqui"><a href="../index.html">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Capítulo 04: Templates e Admin</span></nav>
   <header class="chapter-head">
     <p class="eyebrow">Módulo 4 · 4.1–4.3 · Capítulo 04 de 8 · <span data-chapter-status="modulo-4-partes-1-a-3">Não iniciado</span></p>
     <h1>Templates melhores e Admin</h1>
-    <p class="chapter-summary">Herança e partials sem repetir cabeçalho, dados aparecendo na tela, página de detalhe e um Admin configurado para trabalhar de verdade.</p>
-    <p class="chapter-meta">Objetivo: Organizar templates e trabalhar no Admin · ≈ 7 min de leitura, prática à parte · <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">curso oficial<span class="sr-only"> (abre em nova aba)</span></a> · <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">erros rápidos</a></p>
+    <p class="lead">Herança e partials sem repetir cabeçalho, dados aparecendo na tela, página de detalhe e um Admin configurado para trabalhar de verdade.</p>
+    <p class="meta">Objetivo: Organizar templates e trabalhar no Admin · ≈ 7 min de leitura, prática à parte · <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">curso oficial<span class="sr-only"> (abre em nova aba)</span></a> · <a href="adaptacoes-e-erros.html#10-apêndice-de-erros-rápidos">erros rápidos</a></p>
   </header>
-
   <div class="steps-bar" data-steps-bar>
     <p class="steps-indicator" data-steps-indicator aria-live="polite">Passo 1 de 1</p>
-    <div class="steps-actions">
-      <button type="button" class="btn btn-ghost btn-small" data-steps-toggle aria-pressed="true">Ver capítulo inteiro</button>
-    </div>
+    <button type="button" class="btn btn-ghost btn-small" data-steps-toggle aria-pressed="true">Ver capítulo inteiro</button>
   </div>
-
-  <div class="lesson-surface">
-    <div class="prose" data-steps-content>
+  <div class="prose" data-steps-content>
 <h2 id="parte-41-otimizando-templates"><a class="anchor" href="#parte-41-otimizando-templates" tabindex="-1" aria-label="Link direto para Parte 4.1 Otimizando templates">#</a>Parte 4.1 Otimizando templates</h2>
 
-      <figure class="video-card">
+      <figure class="video">
         <figcaption><strong>Vídeo de revisão · Templates (parte 4.1)</strong><span>Assista ao lado do VS Code, pausando para fazer junto. Legenda/transcrição: pendente.</span></figcaption>
         <video controls preload="metadata" playsinline src="../videos/cap4a-templates.mp4"></video>
       </figure>
@@ -132,7 +113,7 @@
 <aside class="callout callout-danger"><p class="callout-label"><span class="callout-icon" aria-hidden="true">×</span>Quebrou?</p><p><code>NoReverseMatch</code> ao abrir a página geralmente é <code>{% url %}</code> com um nome que não existe nas rotas, ou com aspas curvas coladas do material. Confira o nome cadastrado em <code>edu/urls.py</code> e troque as aspas por aspas retas.</p></aside>
 <h2 id="parte-42-admin-dados-e-página-de-detalhe"><a class="anchor" href="#parte-42-admin-dados-e-página-de-detalhe" tabindex="-1" aria-label="Link direto para Parte 4.2 Admin, dados e página de detalhe">#</a>Parte 4.2 Admin, dados e página de detalhe</h2>
 
-      <figure class="video-card">
+      <figure class="video">
         <figcaption><strong>Vídeo de revisão · Admin (parte 4.2)</strong><span>Assista ao lado do VS Code, pausando para fazer junto. Legenda/transcrição: pendente.</span></figcaption>
         <video controls preload="metadata" playsinline src="../videos/cap4b-admin.mp4"></video>
       </figure>
@@ -224,20 +205,18 @@ class AdminMatriculas(admin.ModelAdmin):
 </ol>
 <aside class="callout callout-success"><p class="callout-label"><span class="callout-icon" aria-hidden="true">✓</span>Checkpoint · resultado esperado</p><p>listagem do Admin com colunas nomeadas, busca funcionando e filtro por curso.</p></aside>
 <aside class="callout callout-danger"><p class="callout-label"><span class="callout-icon" aria-hidden="true">×</span>Quebrou?</p><p><code>search_fields = (&#x27;nome_aluno&#x27;)</code>, sem vírgula, não é tupla: é só o texto entre parênteses, e a busca quebra ou se comporta mal. Tupla de um item só precisa da vírgula: <code>(&#x27;nome_aluno&#x27;,)</code>. E o nome de campo em qualquer dessas listas precisa ser exatamente o nome do campo no model, senão o Django levanta <code>FieldError</code> ao subir.</p></aside>
+  </div>
+  <nav class="steps-nav" data-steps-nav aria-label="Navegação por passos">
+    <button type="button" class="btn btn-ghost" data-step-prev>← Anterior</button>
+    <div class="steps-check">
+      <span>Terminou este passo?</span>
+      <button type="button" class="btn btn-primary" data-step-ok>Deu certo</button>
+      <button type="button" class="btn btn-ghost" data-step-error>Deu erro</button>
     </div>
-
-    <nav class="steps-nav" data-steps-nav aria-label="Navegação por passos">
-      <button type="button" class="btn btn-ghost" data-step-prev>← Anterior</button>
-      <div class="steps-check">
-        <span>Terminou este passo?</span>
-        <button type="button" class="btn btn-primary" data-step-ok>Deu certo</button>
-        <button type="button" class="btn btn-ghost" data-step-error>Deu erro</button>
-      </div>
-      <button type="button" class="btn btn-ghost" data-step-next>Próximo →</button>
-    </nav>
-
-    
-      <section class="mission-card" id="missao-pratica" aria-labelledby="missao-modulo-4-partes-1-a-3">
+    <button type="button" class="btn btn-ghost" data-step-next>Próximo →</button>
+  </nav>
+  
+      <section class="mission" id="missao-pratica" aria-labelledby="missao-modulo-4-partes-1-a-3">
         <div class="mission-head">
           <div>
             <p class="eyebrow">Missão prática · faça no VS Code</p>
@@ -265,10 +244,10 @@ class AdminMatriculas(admin.ModelAdmin):
           <p>Comparação é visual e sua: confira com o código da etapa/projeto final. O guia não executa nem corrige seu Django.</p>
         </div>
         
-      <section class="lab-card" data-lab="template" aria-labelledby="lab-modulo-4-partes-1-a-3">
+      <section class="lab" data-lab="template" aria-labelledby="lab-modulo-4-partes-1-a-3">
         <div class="lab-head">
-          <div><p class="eyebrow">Laboratório rápido · simulação</p><h3 id="lab-modulo-4-partes-1-a-3">Variável e filtro de template</h3><p>Treine a leitura de <code>{{ nome|filtro }}</code> sem rodar o Django.</p></div>
-          <span class="lab-badge">Não roda Django</span>
+          <div><p class="eyebrow">Laboratório rápido · simulação, não roda Django</p><h3 id="lab-modulo-4-partes-1-a-3">Variável e filtro de template</h3><p>Treine a leitura de <code>{{ nome|filtro }}</code> sem rodar o Django.</p></div>
+          
         </div>
         <div class="lab-grid">
           <div class="lab-controls">
@@ -313,66 +292,67 @@ Me explique a causa provável e o próximo passo, sem refazer o projeto inteiro.
         </div>
         <p class="mission-status" id="missao-status-modulo-4-partes-1-a-3" data-mission-status="modulo-4-partes-1-a-3" aria-live="polite">Para concluir o capítulo: checks essenciais + “Funcionou”. Ler e navegar continua livre.</p>
       </section>
-    
-      <section class="minigames-card" id="revisao-jogando" aria-labelledby="revisao-modulo-4-partes-1-a-3">
+  
+      <section class="minigames" id="revisao-jogando" aria-labelledby="revisao-modulo-4-partes-1-a-3">
         <div class="minigames-head">
           <div><p class="eyebrow">Revisão depois da missão · opcional</p><h2 id="revisao-modulo-4-partes-1-a-3">Grava jogando</h2>
           <p>Jogos curtos de revisão deste capítulo. Não travam a leitura nem a conclusão; o XP é só um marcador seu, neste navegador.</p></div>
           <span class="xp-chip" data-xp-total>0 XP</span>
         </div>
         
-        <article class="game-card" data-game="modulo-4-partes-1-a-3:flashcards-templates-admin" data-game-type="flashcards" data-game-xp="10">
+        <article class="game" data-game="modulo-4-partes-1-a-3:flashcards-templates-admin" data-game-type="flashcards" data-game-xp="10">
           <div class="game-head"><h3>Flashcards: templates e Admin</h3><span class="game-xp" data-game-xp-label>+10 XP</span></div>
           <ul class="flashcards"><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">Cabeçalho repetido em toda página mora onde?</span><span class="flashcard-back" hidden>No base.html (ou num partial). Mudou uma vez, mudou em todas.</span><span class="flashcard-hint">Toque para virar</span></button></li><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">Link interno se escreve como?</span><span class="flashcard-back" hidden>{% url &#x27;nome_da_rota&#x27; %}, usando o name= da rota, não o endereço digitado na mão.</span><span class="flashcard-hint">Toque para virar</span></button></li><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">Registro aparece como &#x27;Matricula object (1)&#x27;. Falta o quê?</span><span class="flashcard-back" hidden>O __str__ no model, para o Django saber como mostrar o registro.</span><span class="flashcard-hint">Toque para virar</span></button></li><li class="flashcard"><button type="button" class="flashcard-btn" data-flashcard aria-expanded="false"><span class="flashcard-front">Admin vazio, sem o seu model. Primeira conferência?</span><span class="flashcard-back" hidden>admin.site.register no admin.py e o app em INSTALLED_APPS.</span><span class="flashcard-hint">Toque para virar</span></button></li></ul><p class="game-note">Vire todos os cartões para fechar o jogo.</p>
           
           <p class="game-status" data-game-status aria-live="polite"></p>
         </article>
-        <article class="game-card" data-game="modulo-4-partes-1-a-3:ordenar-admin" data-game-type="ordenar" data-game-xp="10">
+        <article class="game" data-game="modulo-4-partes-1-a-3:ordenar-admin" data-game-type="ordenar" data-game-xp="10">
           <div class="game-head"><h3>Ordene: do model até a tela</h3><span class="game-xp" data-game-xp-label>+10 XP</span></div>
           <p class="game-note">O caminho de um dado novo aparecendo no site.</p><ol class="order-list" data-order-list><li data-order-item="4"><span class="order-text">O template mostra a lista</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: O template mostra a lista">↑</button><button type="button" data-order-down aria-label="Descer: O template mostra a lista">↓</button></span></li><li data-order-item="3"><span class="order-text">A view busca os registros</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: A view busca os registros">↑</button><button type="button" data-order-down aria-label="Descer: A view busca os registros">↓</button></span></li><li data-order-item="2"><span class="order-text">Registrar no Admin e cadastrar um registro</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: Registrar no Admin e cadastrar um registro">↑</button><button type="button" data-order-down aria-label="Descer: Registrar no Admin e cadastrar um registro">↓</button></span></li><li data-order-item="1"><span class="order-text">makemigrations e migrate</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: makemigrations e migrate">↑</button><button type="button" data-order-down aria-label="Descer: makemigrations e migrate">↓</button></span></li><li data-order-item="0"><span class="order-text">Criar o model</span><span class="order-btns"><button type="button" data-order-up aria-label="Subir: Criar o model">↑</button><button type="button" data-order-down aria-label="Descer: Criar o model">↓</button></span></li></ol><button type="button" class="btn btn-ghost btn-small" data-order-check>Conferir ordem</button>
           
           <p class="game-status" data-game-status aria-live="polite"></p>
         </article>
-        <article class="game-card" data-game="modulo-4-partes-1-a-3:quiz-templates-admin" data-game-type="quiz" data-game-xp="5">
+        <article class="game" data-game="modulo-4-partes-1-a-3:quiz-templates-admin" data-game-type="quiz" data-game-xp="5">
           <div class="game-head"><h3>Quiz rápido</h3><span class="game-xp" data-game-xp-label>+5 XP</span></div>
           <p class="quiz-question">Deu NoReverseMatch ao abrir a página. Causa provável?</p><ul class="quiz-options"><li><button type="button" class="quiz-option" data-quiz-option data-correct="1">O nome usado no {% url %} não bate com o name= da rota</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">O banco está vazio</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">O CSS não carregou</button></li></ul>
           <p class="game-feedback" data-feedback-certo hidden>Isso. Confira name=, namespace e os parâmetros passados no {% url %}.</p><p class="game-feedback" data-feedback-errado hidden>NoReverseMatch é rota nomeada: o {% url %} procurou um nome que não existe (ou faltou parâmetro).</p>
           <p class="game-status" data-game-status aria-live="polite"></p>
         </article>
-        <article class="game-card" data-game="modulo-4-partes-1-a-3:checkpoint-luis" data-game-type="quiz" data-game-xp="5">
+        <article class="game" data-game="modulo-4-partes-1-a-3:checkpoint-luis" data-game-type="quiz" data-game-xp="5">
           <div class="game-head"><h3>Checkpoint rápido (do Luis)</h3><span class="game-xp" data-game-xp-label>+5 XP</span></div>
           <p class="quiz-question">O que se repete em toda página fica…</p><ul class="quiz-options"><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">Copiado em cada template</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="1">No base.html, com herança</button></li><li><button type="button" class="quiz-option" data-quiz-option data-correct="0">No Admin</button></li></ul>
           <p class="game-feedback" data-feedback-certo hidden>Herança: o repetido mora no base.html. Muda uma vez, muda em todas.</p><p class="game-feedback" data-feedback-errado hidden>Copiar em cada página é o problema que esta parte resolve.</p>
           <p class="game-status" data-game-status aria-live="polite"></p>
         </article>
       </section>
-    <section class="notes-card" aria-labelledby="anotacoes-modulo-4-partes-1-a-3">
-      <div class="notes-head">
-        <h2 id="anotacoes-modulo-4-partes-1-a-3">Anotações deste capítulo</h2>
-        <span data-notes-status>Salva automaticamente neste navegador</span>
-      </div>
-      <label class="sr-only" for="notas-modulo-4-partes-1-a-3">Anotações do capítulo 04</label>
-      <textarea id="notas-modulo-4-partes-1-a-3" data-notes-for="modulo-4-partes-1-a-3" rows="4" placeholder="Ex.: erro que apareceu, comando que funcionou, dúvida para revisar depois…"></textarea>
-      <div class="notes-actions">
-        <p>Fica só neste aparelho e neste navegador.</p>
-        <button type="button" class="btn btn-ghost btn-small" data-notes-clear="modulo-4-partes-1-a-3">Limpar anotações</button>
-      </div>
-    </section>
-    <section class="done-card" aria-label="Concluir capítulo">
-      <div><h2>Terminou este capítulo?</h2><p>Concluir exige missão prática com checks + “Funcionou”. Você pode ler os próximos sem concluir este.</p></div>
-      <button type="button" class="done-btn" data-done-toggle="modulo-4-partes-1-a-3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
-    </section>
-    <nav class="pager" aria-label="Capítulo anterior e próximo"><a href="modulos-1-a-3.html">← Capítulo 03: Primeira página e a base do sistema</a><a href="modulo-4-partes-4-a-7.html">Capítulo 05: Modelos, cadastro e login →</a></nav>
-  </div>
+  <section class="notes" aria-labelledby="anotacoes-modulo-4-partes-1-a-3">
+    <h2 id="anotacoes-modulo-4-partes-1-a-3">Anotações</h2>
+    <label class="sr-only" for="notas-modulo-4-partes-1-a-3">Anotações do capítulo 04</label>
+    <textarea id="notas-modulo-4-partes-1-a-3" data-notes-for="modulo-4-partes-1-a-3" rows="4" placeholder="Erro que apareceu, comando que funcionou, dúvida para revisar…"></textarea>
+    <p class="notes-foot"><span data-notes-status>Salva automaticamente neste navegador</span>
+    <button type="button" class="btn btn-ghost btn-small" data-notes-clear="modulo-4-partes-1-a-3">Limpar anotações</button></p>
+  </section>
+  <section class="done" aria-label="Concluir capítulo">
+    <div><h2>Terminou este capítulo?</h2><p>Concluir exige missão prática com checks + “Funcionou”. Você pode ler os próximos sem concluir este.</p></div>
+    <button type="button" class="done-btn" data-done-toggle="modulo-4-partes-1-a-3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Marcar como concluído</span></button>
+  </section>
+  <nav class="pager" aria-label="Capítulo anterior e próximo"><a class="pager-link" href="modulos-1-a-3.html"><small>← Anterior · Capítulo 03</small><strong>Primeira página e a base do sistema</strong></a><a class="pager-link pager-next" href="modulo-4-partes-4-a-7.html"><small>Próximo · Capítulo 05 →</small><strong>Modelos, cadastro e login</strong></a></nav>
 </article>
-  </main>
-  <footer class="footer">
-    <p><strong>Guia de estudo independente.</strong> Não é material oficial do IF Goiano nem da Câmara Municipal de Goiânia e não substitui o curso.</p>
-    <p><a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial no IF Goiano<span class="sr-only"> (abre em nova aba)</span></a> · <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório de referência<span class="sr-only"> (abre em nova aba)</span></a> · Material original sob licença MIT. Conteúdo, vídeos de revisão e minigames com colaboração de Luis Renato.</p>
-  </footer>
+</main>
 </div>
-<button type="button" class="to-top" data-to-top aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-<script src="../assets/search-index.js?v=e80e77a8ac73"></script>
-<script src="../assets/app.js?v=e80e77a8ac73"></script>
+<div class="scrim" data-close-menu hidden></div>
+<footer class="footer">
+  <p>Guia de estudo independente. Não é material oficial do IF Goiano nem da Câmara Municipal de Goiânia e não substitui o curso. Conteúdo, vídeos de revisão e minigames com colaboração de Luis Renato.</p>
+  <p class="footer-links">
+    <a href="../index.html">Início</a>
+    <a href="https://mooc.ifgoiano.edu.br/enrol/index.php?id=394" target="_blank" rel="noopener noreferrer">Curso oficial<span class="sr-only"> (abre em nova aba)</span></a>
+    <a href="../certificado.html">Certificado do guia</a>
+    <a href="https://github.com/isaacmendonca31-sudo/django-ifgoiano-guia-concursados" target="_blank" rel="noopener noreferrer">Repositório<span class="sr-only"> (abre em nova aba)</span></a>
+    <button type="button" class="footer-btn" data-pref-texto aria-pressed="false">Texto maior</button>
+    <button type="button" class="footer-btn" data-pref-movimento aria-pressed="false">Reduzir movimento</button>
+  </p>
+</footer>
+<script src="../assets/search-index.js?v=327e3e0a2360"></script>
+<script src="../assets/app.js?v=327e3e0a2360"></script>
 </body>
 </html>
